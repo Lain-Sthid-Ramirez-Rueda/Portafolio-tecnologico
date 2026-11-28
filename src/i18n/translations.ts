@@ -31,22 +31,27 @@ export const translations = {
     'about.label': 'Sobre mí',
     'about.title': 'Del requisito\nal producto.',
     'about.p1':
-      'Soy aprendiz de Tecnología en Análisis y Desarrollo de Software en el SENA, con enfoque en QA y testing de software, y estoy disponible para contrato de aprendizaje desde ya. Fui seleccionado mediante convocatoria y pruebas técnicas para desarrollar el sitio oficial del Congreso Virtual de Redes de Conocimiento 2026, y desde entonces estoy a cargo de su desarrollo y de cada cambio que solicita el comité organizador.',
+      'Soy aprendiz de Tecnología en Análisis y Desarrollo de Software en el SENA, con enfoque en QA y testing de software, y estoy disponible para contrato de aprendizaje desde ya. Fui seleccionado mediante convocatoria y pruebas técnicas para desarrollar el sitio oficial del Congreso Virtual de Redes de Conocimiento 2026, y estoy a cargo de su desarrollo y de cada cambio que solicita el comité organizador. Por ese trabajo, y por mi desempeño durante la formación, el SENA me otorgó dos reconocimientos en 2026.',
     'about.p2':
-      'También desarrollo la plataforma web interna de verificación de antecedentes de URSA Consultores (interfaz y backend) y colaboro en FincaHouse, un portal inmobiliario del occidente antioqueño. Trabajo principalmente con React y TypeScript en el frontend, y con Python para integrar modelos de lenguaje (LLMs) en aplicaciones reales, como mi asistente ProAssist.',
+      'También desarrollo la plataforma web de verificación de antecedentes de URSA Consultores (app.ursaconsultores.com), de la interfaz al backend, y colaboro en FincaHouse, un portal inmobiliario del occidente antioqueño. Trabajo principalmente con React y TypeScript en el frontend, y con Python para integrar modelos de lenguaje (LLMs) en aplicaciones reales, como mi asistente ProAssist.',
     'about.p3':
       'La calidad es parte de mi forma de trabajar: conozco los niveles de prueba (unitarias, de integración y E2E), las pruebas funcionales, de regresión y de humo, las pruebas de aceptación de usuario (UAT), el reporte de bugs y el CI/CD con GitHub Actions, y pruebo cada cambio antes de publicarlo. También automatizo tareas repetitivas (RPA y flujos de trabajo). Aprendo rápido: en cada proyecto incorporo una tecnología nueva y la llevo hasta producción.',
     'about.p4':
       'Mi formación como analista es mi diferencial: antes de escribir código, escucho a quien va a usar el producto y traduzco sus necesidades en requisitos claros. Así trabajo con el comité del Congreso y así abordo cualquier proyecto en equipo, bajo metodologías ágiles (Scrum, Kanban).',
     'about.tag1': 'Frontend · React',
     'about.tag2': 'IA aplicada',
-    'about.tag3': 'En proceso · Full-Stack',
+    'about.tag3': 'Full-Stack',
     'about.tag4': 'UI/UX Design',
     'about.tag5': 'Open Source',
     'about.tag6': 'QA & Testing',
     'about.edu_title': 'Educación',
     'about.edu_desc': 'Tecnología en Análisis y Desarrollo de Software — SENA',
     'about.edu_status': 'Lectiva hasta mar 2027 · Productiva mar–sep 2027',
+    'about.honor_title': 'Reconocimientos',
+    'about.honor_type': 'Reconocimiento',
+    'about.honor_issuer': 'SENA · Coordinación de Virtualización · 2026',
+    'about.honor1_title': 'Desarrollador del sitio oficial del Congreso 2026',
+    'about.honor2_title': 'Desempeño destacado en la formación ADSO',
     'about.cert_title': 'Certificaciones & Diplomados',
     'about.cert1_title': 'Desarrollador Front-End',
     'about.cert1_issuer': 'Fundación Carlos Slim',
@@ -116,16 +121,15 @@ export const translations = {
     'projects.title': 'Lo que he construido',
     'proj.view_details': 'Ver detalles',
     'proj.congreso.desc':
-      'Sitio oficial del Congreso Virtual de Redes de Conocimiento 2026 del SENA, que desarrollo desde que fui seleccionado por convocatoria. Agenda de 3 días, galería de pósteres con votación en vivo, visor PDF y diseño institucional bilingüe y accesible.',
+      'Sitio oficial del Congreso Virtual de Redes de Conocimiento 2026 del SENA, que desarrollo desde que fui seleccionado por convocatoria. Agenda de 3 días, galería de pósteres con votación en vivo, visor PDF y diseño institucional bilingüe y accesible. Reconocido por el SENA por este desarrollo.',
     'proj.appfocus.desc':
       'Gestor de productividad basado en la metodología Deep Work. Organiza el día en bloques por categoría, calcula en tiempo real qué porcentaje de lo planeado se cumplió y guarda los datos solo en el navegador.',
     'proj.proassist.desc':
       'Asistente de IA bilingüe sobre Groq API, con backend en Python (Flask) contenerizado con Docker y desplegado en Render. Incluye sesiones aisladas por usuario, límite de peticiones, protección anti-XSS y defensa contra inyección de prompts.',
-    'proj.upcoming_badge': 'En Desarrollo',
-    'proj.upcoming.title': 'Próximo Proyecto',
-    'proj.upcoming.desc':
-      'Algo emocionante está en camino. Sígueme en GitHub para estar al día con los últimos builds y experimentos.',
-    'proj.follow_github': 'Seguir en GitHub',
+    'proj.ursa.desc':
+      'Plataforma web de verificación de antecedentes de URSA Consultores, en producción. La desarrollo de la interfaz al backend, realizo pruebas funcionales de cada flujo y corrijo los errores detectados antes de publicar.',
+    'proj.ursa.badge': 'En producción',
+    'proj.visit_site': 'Visitar sitio',
     'proj.live_demo': 'Demo',
 
     'contact.label': 'Contacto',
@@ -149,6 +153,7 @@ export const translations = {
     'terminal.prompt_label': 'Ingresa un comando o prompt...',
 
     'cert.download': 'Descargar',
+    'cert.view': 'Ver documento',
     'cert.loading': 'Cargando certificado...',
     'cert.no_pdf': 'El certificado se puede ver en LinkedIn',
 
@@ -200,22 +205,27 @@ export const translations = {
     'about.label': 'About me',
     'about.title': 'From requirement\nto product.',
     'about.p1':
-      'I am a Software Analysis and Development Technology apprentice at SENA, focused on software QA and testing, and available for an apprenticeship contract right away. I was selected through an open call and technical tests to build the official website of SENA’s 2026 Virtual Knowledge Networks Congress, and I have been responsible for its development and every change the organizing committee requests ever since.',
+      'I am a Software Analysis and Development Technology apprentice at SENA, focused on software QA and testing, and available for an apprenticeship contract right away. I was selected through an open call and technical tests to build the official website of SENA’s 2026 Virtual Knowledge Networks Congress, and I am responsible for its development and every change the organizing committee requests. For that work, and for my performance during the program, SENA granted me two honorary recognitions in 2026.',
     'about.p2':
-      'I also build URSA Consultores’ internal background-check web platform (frontend and backend) and contribute to FincaHouse, a real-estate portal for western Antioquia. I work mainly with React and TypeScript on the frontend, and with Python to integrate large language models (LLMs) into real applications, such as my ProAssist assistant.',
+      'I also build URSA Consultores’ background-check web platform (app.ursaconsultores.com), from the interface to the backend, and contribute to FincaHouse, a real-estate portal for western Antioquia. I work mainly with React and TypeScript on the frontend, and with Python to integrate large language models (LLMs) into real applications, such as my ProAssist assistant.',
     'about.p3':
       'Quality is part of how I work: I know the testing levels (unit, integration, and E2E), functional, regression, and smoke testing, user acceptance testing (UAT), bug reporting, and CI/CD with GitHub Actions, and I test every change before publishing it. I also automate repetitive tasks (RPA and workflows). I learn fast: in each project I pick up a new technology and take it all the way to production.',
     'about.p4':
       'My analyst training is what sets me apart: before writing code, I listen to the people who will use the product and turn their needs into clear requirements. That is how I work with the Congress committee, and how I approach any team project, using agile methodologies (Scrum, Kanban).',
     'about.tag1': 'Frontend · React',
     'about.tag2': 'Applied AI',
-    'about.tag3': 'In Progress · Full-Stack',
+    'about.tag3': 'Full-Stack',
     'about.tag4': 'UI/UX Design',
     'about.tag5': 'Open Source',
     'about.tag6': 'QA & Testing',
     'about.edu_title': 'Education',
     'about.edu_desc': 'Software Analysis and Development Technology — SENA',
     'about.edu_status': 'Coursework until Mar 2027 · Internship Mar–Sep 2027',
+    'about.honor_title': 'Honors & Awards',
+    'about.honor_type': 'Award',
+    'about.honor_issuer': 'SENA · Virtual Learning Coordination · 2026',
+    'about.honor1_title': 'Developer of the official 2026 Congress website',
+    'about.honor2_title': 'Outstanding performance in the ADSO program',
     'about.cert_title': 'Certifications & Diplomas',
     'about.cert1_title': 'Front-End Developer',
     'about.cert1_issuer': 'Carlos Slim Foundation',
@@ -285,16 +295,15 @@ export const translations = {
     'projects.title': 'What I have built',
     'proj.view_details': 'View details',
     'proj.congreso.desc':
-      'Official website of SENA’s 2026 Virtual Knowledge Networks Congress, which I have been building since I was selected through an open call. Three-day schedule, poster gallery with live voting, built-in PDF viewer, and a bilingual, accessible institutional design.',
+      'Official website of SENA’s 2026 Virtual Knowledge Networks Congress, which I have been building since I was selected through an open call. Three-day schedule, poster gallery with live voting, built-in PDF viewer, and a bilingual, accessible institutional design. Recognized by SENA for this work.',
     'proj.appfocus.desc':
       'Productivity app based on the Deep Work methodology. It organizes the day into blocks by category, shows in real time how much of the plan was completed, and keeps all data in the browser only.',
     'proj.proassist.desc':
       'Bilingual AI assistant built on the Groq API, with a Python (Flask) backend containerized with Docker and deployed on Render. Features per-user isolated sessions, rate limiting, XSS protection, and prompt-injection defenses.',
-    'proj.upcoming_badge': 'In Development',
-    'proj.upcoming.title': 'Next Project',
-    'proj.upcoming.desc':
-      'Something exciting is coming. Follow me on GitHub to stay up to date with the latest builds and experiments.',
-    'proj.follow_github': 'Follow on GitHub',
+    'proj.ursa.desc':
+      'URSA Consultores’ background-check web platform, live in production. I build it from the interface to the backend, run functional tests on every flow, and fix the issues found before each release.',
+    'proj.ursa.badge': 'In production',
+    'proj.visit_site': 'Visit site',
     'proj.live_demo': 'Demo',
 
     'contact.label': 'Contact',
@@ -317,6 +326,7 @@ export const translations = {
     'terminal.prompt_label': 'Enter a command or prompt...',
 
     'cert.download': 'Download',
+    'cert.view': 'View document',
     'cert.loading': 'Loading certificate...',
     'cert.no_pdf': 'Certificate available on LinkedIn',
 

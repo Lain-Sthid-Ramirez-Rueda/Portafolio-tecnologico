@@ -17,9 +17,8 @@ export interface DetailLink {
 }
 
 export interface Project {
-  id: 'congreso' | 'appfocus' | 'proassist' | 'upcoming';
+  id: 'congreso' | 'appfocus' | 'proassist' | 'ursa';
   number: string;
-  upcoming?: boolean;
   title: string;
   version?: string;
   descKey: TranslationKey;
@@ -27,6 +26,9 @@ export interface Project {
   githubUrl?: string;
   demoUrl?: string;
   demoTitle?: string;
+  /** Production site that cannot be embedded (private, login-protected): shown as a static
+   *  preview with an external link instead of a live iframe. */
+  siteUrl?: string;
   detail: {
     title: string;
     blocks: DetailBlock[];
@@ -77,6 +79,11 @@ export const projects: Project[] = [
               text: 'Datos estructurados schema.org/Event, Open Graph, sitemap XML y visor PDF integrado para cronograma, ponencias y pósteres.',
             },
           ],
+        },
+        {
+          type: 'paragraph',
+          title: 'Reconocimiento',
+          text: 'La Coordinación de Virtualización del SENA (Regional Distrito Capital) me otorgó un reconocimiento por mi destacada participación como desarrollador del sitio web oficial del Congreso, destacando la iniciativa, el compromiso y la capacidad técnica aplicados al proyecto. Puedes verlo en la sección Reconocimientos.',
         },
       ],
       links: [
@@ -191,26 +198,36 @@ export const projects: Project[] = [
     },
   },
   {
-    id: 'upcoming',
+    id: 'ursa',
     number: '04',
-    upcoming: true,
-    title: '',
-    descKey: 'proj.upcoming.desc',
-    stack: [],
+    title: 'URSA Consultores',
+    descKey: 'proj.ursa.desc',
+    stack: ['Full-Stack', 'Frontend', 'Backend', 'QA'],
+    siteUrl: 'https://app.ursaconsultores.com',
     detail: {
-      title: 'Próximo Proyecto — Sandbox de Subagentes de IA',
+      title: 'URSA Consultores — Plataforma de Verificación de Antecedentes',
       blocks: [
         {
           type: 'paragraph',
-          title: 'En Desarrollo',
-          text: 'Estoy explorando la orquestación de agentes de IA en Python para apoyar la elicitación de requisitos, el análisis de datos y la generación de documentación técnica.',
+          title: 'Resumen del Proyecto',
+          text: 'Plataforma web de URSA Consultores para la verificación de antecedentes, en producción en app.ursaconsultores.com.',
+        },
+        {
+          type: 'paragraph',
+          title: 'Mi Rol',
+          text: 'Soy desarrollador de software del proyecto: construyo la interfaz de usuario y el backend, realizo pruebas funcionales de cada flujo y corrijo los errores detectados antes de publicar.',
+        },
+        {
+          type: 'paragraph',
+          title: 'Acceso',
+          text: 'Es una plataforma de uso interno con acceso restringido; por eso aquí se muestra una vista previa y no una demo interactiva.',
         },
       ],
       links: [
         {
-          href: 'https://github.com/Lain-Sthid-Ramirez-Rueda',
-          label: 'Perfil de GitHub',
-          icon: 'fa-brands fa-github',
+          href: 'https://app.ursaconsultores.com',
+          label: 'Visitar app.ursaconsultores.com',
+          icon: 'fa-solid fa-arrow-up-right-from-square',
           variant: 'primary',
         },
       ],

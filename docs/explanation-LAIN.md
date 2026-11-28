@@ -442,3 +442,22 @@ Estos archivos están sueltos en la raíz del proyecto porque los navegadores, G
 
     **Verificación:** ningún texto cortado ni desbordes en 5 tamaños de pantalla y en los dos idiomas; modo claro y oscuro revisados; pruebas, lint y build sin errores. Comparé el rendimiento contra la versión ya publicada, de forma alternada: dan igual, así que el contenido nuevo no hace la página más lenta.
 
+
+
+42. **Tus dos reconocimientos del SENA y URSA Consultores en lugar del "Próximo Proyecto" (Fase 27):**
+
+    **Lo que me pediste:** agregar los dos reconocimientos que te dio el SENA, quitar el "proyecto que se está haciendo" y poner app.ursaconsultores.com.
+
+    **Qué hice:**
+    - **Nueva tarjeta "Reconocimientos"** en "Sobre mí", justo después de "Experiencia" (lo más valioso primero), con acento dorado: "Desarrollador del sitio oficial del Congreso 2026" y "Desempeño destacado en la formación ADSO", ambos del SENA (Coordinación de Virtualización, 2026). El botón del ojo abre el PDF original en el visor y permite descargarlo.
+    - **Los PDF se subieron tal cual te los dieron**, sin modificarlos (son documentos firmados; no se tocó nada). Solo les puse nombres sin espacios para que los enlaces sean limpios.
+    - **Proyecto 04 ahora es URSA Consultores**: tarjeta con vista previa estilo navegador, sello "En producción" y botón "Visitar sitio" que abre app.ursaconsultores.com en otra pestaña. No se muestra en vivo dentro de la página porque es una plataforma interna con acceso restringido. El contador del inicio pasó de 3+ a 4+ proyectos.
+    - **Se quitó todo lo de "Próximo Proyecto / En desarrollo"** y la etiqueta "En proceso" de Full-Stack.
+    - **Textos:** "Sobre mí" y la ficha del Congreso mencionan el reconocimiento; la terminal IA tiene el comando nuevo `awards`; Google (datos estructurados) y `llms.txt` incluyen los reconocimientos y URSA.
+    - **Arreglo extra:** los botones de "recargar" y "pantalla completa" de las demos se veían vacíos porque a la fuente de íconos le faltaban esos dos dibujos. Ya aparecen.
+
+    **Ojo — privacidad:** los dos certificados muestran tu número de cédula. Quedan públicos y descargables en la página. Si prefieres ocultarlo, pídele al SENA una versión sin el número o dime y quito el botón de descarga.
+
+    **Tu CV en PDF no lo cambié** (no tengo el archivo editable). Te dejé el texto listo para que agregues la sección "Reconocimientos" en tu CV y LinkedIn.
+
+    **Verificación:** colores con contraste AAA en modo claro y oscuro; revisado en computador y celular sin desbordes; pruebas (16/16), lint y build sin errores; la seguridad (CSP) sigue igual y funcionando.

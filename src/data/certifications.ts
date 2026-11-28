@@ -3,9 +3,9 @@ import type { TranslationKey } from '../i18n/translations';
 export interface Certification {
   id: string;
   icon: string;
-  iconBg: 'cert-fullstack' | 'cert-frontend' | 'cert-ai';
+  iconBg: 'cert-fullstack' | 'cert-frontend' | 'cert-ai' | 'cert-honor';
   typeKey: TranslationKey;
-  badgeVariant: 'diploma' | 'cert';
+  badgeVariant: 'diploma' | 'cert' | 'honor';
   titleKey: TranslationKey;
   issuerKey: TranslationKey;
   pdfUrl: string | null;
@@ -51,5 +51,30 @@ export const certifications: Certification[] = [
     titleKey: 'about.cert4_title',
     issuerKey: 'about.cert4_issuer',
     pdfUrl: null,
+  },
+];
+
+/** Honorary recognitions (reconocimientos) — rendered in their own "Reconocimientos" card, above
+ *  the certifications, because they are awards granted for work done, not courses completed. */
+export const honors: Certification[] = [
+  {
+    id: 'honor-congreso',
+    icon: 'fa-solid fa-award',
+    iconBg: 'cert-honor',
+    typeKey: 'about.honor_type',
+    badgeVariant: 'honor',
+    titleKey: 'about.honor1_title',
+    issuerKey: 'about.honor_issuer',
+    pdfUrl: '/assets/docs/reconocimiento-sena-sitio-congreso-2026.pdf',
+  },
+  {
+    id: 'honor-desempeno',
+    icon: 'fa-solid fa-graduation-cap',
+    iconBg: 'cert-honor',
+    typeKey: 'about.honor_type',
+    badgeVariant: 'honor',
+    titleKey: 'about.honor2_title',
+    issuerKey: 'about.honor_issuer',
+    pdfUrl: '/assets/docs/reconocimiento-sena-desempeno-destacado-adso.pdf',
   },
 ];

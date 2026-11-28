@@ -953,6 +953,9 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
 .exp-date { font-family: var(--font-mono); font-size: 0.66rem; color: var(--clr-primary); letter-spacing: 0.05em; }
 
 .cert-list-new {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
   gap: var(--space-sm);
@@ -1015,6 +1018,12 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
   color: var(--clr-tertiary);
 }
 
+/* Honors (reconocimientos): gold accent — #FFC94D is ≥9.4:1 on the dark surfaces (WCAG AAA) */
+.cert-honor {
+  background: rgba(255, 201, 77, 0.12);
+  color: #FFC94D;
+}
+
 .cert-item-info {
   flex: 1;
   display: flex;
@@ -1041,6 +1050,20 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
 
 .cert-badge-diploma {
   color: var(--clr-tertiary);
+}
+
+.cert-badge-honor {
+  color: #FFC94D;
+}
+
+/* Honor titles are full sentences: let them wrap instead of truncating with an ellipsis,
+ * and keep the wrapped text clear of the absolutely-positioned "view" button. */
+.honor-list .cert-item-title {
+  white-space: normal;
+}
+
+.honor-list .cert-item-info {
+  padding-right: 2.25rem;
 }
 
 .cert-item-title {
@@ -1415,21 +1438,17 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
   letter-spacing: 0.04em;
 }
 
-.project-card--upcoming {
-  border-style: dashed;
-  background: var(--clr-surface-1);
-}
-
-.upcoming-badge {
+.site-prod-badge {
   font-family: var(--font-mono);
   font-size: 0.62rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   padding: 0.22rem 0.65rem;
   border-radius: var(--radius-full);
-  background: rgba(255,107,107,0.1);
-  color: var(--clr-tertiary);
-  border: 1px solid rgba(255,107,107,0.3);
+  background: rgba(0,229,195,0.1);
+  color: var(--clr-primary);
+  border: 1px solid rgba(0,229,195,0.3);
+  white-space: nowrap;
 }
 
 /* ── Project Preview Frames (Live Demos & Terminal Simulator) ── */
@@ -1447,10 +1466,6 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
 
 .project-card:hover .project-preview-frame {
   border-color: var(--clr-border-hover);
-}
-
-.project-preview-frame--upcoming {
-  border-style: dashed;
 }
 
 .demo-embed-titlebar {
@@ -2269,10 +2284,11 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
   color: var(--clr-primary);
 }
 
-/* Upcoming badge in light mode */
-[data-theme="light"] .upcoming-badge {
-  background: rgba(192,57,43,0.08);
-  color: var(--clr-tertiary);
+/* Production badge in light mode */
+[data-theme="light"] .site-prod-badge {
+  background: rgba(0,88,80,0.08);
+  color: var(--clr-primary);
+  border-color: rgba(0,88,80,0.3);
 }
 
 /* Project number in light */
@@ -2420,6 +2436,16 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
 [data-theme="light"] .cert-fullstack {
   background: rgba(192, 57, 43, 0.08);
   color: var(--clr-tertiary);
+}
+
+/* #6B4400 is 8.5:1 on white (WCAG AAA) */
+[data-theme="light"] .cert-honor {
+  background: rgba(107, 68, 0, 0.08);
+  color: #6B4400;
+}
+
+[data-theme="light"] .cert-badge-honor {
+  color: #6B4400;
 }
 
 

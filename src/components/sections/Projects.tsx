@@ -227,60 +227,72 @@ function AppFocusBlurPreview({ project }: { project: (typeof projects)[number] }
   );
 }
 
-function UpcomingBlurPreview() {
+/** Private, login-protected production platform: it can't be iframed, so it gets a static
+ *  dashboard-style preview with a direct link to the real site (opens in a new tab). */
+function SitePreview({ project }: { project: (typeof projects)[number] }) {
   const { t } = useLang();
-  const { openProject } = useDialogs();
+  const url = project.siteUrl!;
+  const hostname = new URL(url).hostname;
 
   return (
-    <div className="project-preview-frame project-preview-frame--upcoming" style={{ position: 'relative', overflow: 'hidden' }}>
-      {/* Browser titlebar */}
+    <div className="project-preview-frame" style={{ position: 'relative', overflow: 'hidden' }}>
       <div className="demo-embed-titlebar">
         <div className="demo-browser-controls" aria-hidden="true">
           <span className="demo-dot demo-dot--red" />
           <span className="demo-dot demo-dot--yellow" />
           <span className="demo-dot demo-dot--green" />
         </div>
-        <div className="demo-embed-url" title="Orquestador de Subagentes IA">
-          <i className="fa-solid fa-microchip" aria-hidden="true" />
-          <span>orchestrator.sandbox.py</span>
+        <div className="demo-embed-url" title={url}>
+          <i className="fa-solid fa-lock" aria-hidden="true" />
+          <span>{hostname}</span>
         </div>
         <div className="demo-embed-actions">
-          <span className="upcoming-badge">{t('proj.upcoming_badge')}</span>
+          <span className="site-prod-badge">{t('proj.ursa.badge')}</span>
+          <a
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="demo-embed-btn"
+            aria-label={`${t('demo.open_external')}: ${project.title}`}
+            title={t('demo.open_external')}
+          >
+            <i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true" />
+          </a>
         </div>
       </div>
 
-      {/* Blurred skeleton — chat/AI mock */}
+      {/* Blurred skeleton — dashboard mock (sidebar + table rows) */}
       <div className="demo-embed-viewport" style={{ position: 'relative' }}>
         <div className="demo-mock-preview">
           <div className="demo-mock-header">
-            <div className="demo-mock-pill demo-mock-pill--sec" />
+            <div className="demo-mock-pill demo-mock-pill--primary" />
             <div className="demo-mock-pill" />
           </div>
-          <div className="demo-mock-chat">
-            <div className="demo-mock-bubble demo-mock-bubble--user" />
-            <div className="demo-mock-bubble demo-mock-bubble--bot" />
-            <div className="demo-mock-bubble demo-mock-bubble--user" />
-            <div className="demo-mock-bubble demo-mock-bubble--bot" />
+          <div className="demo-mock-grid">
+            <div className="demo-mock-box" />
+            <div className="demo-mock-box" />
           </div>
           <div className="demo-mock-lines" style={{ marginTop: '0.5rem' }}>
             <div className="demo-mock-line demo-mock-line--accent" />
+            <div className="demo-mock-line" />
+            <div className="demo-mock-line" />
             <div className="demo-mock-line demo-mock-line--short" />
           </div>
         </div>
 
-        {/* Glassmorphic overlay with CTA */}
         <div className="demo-blur-overlay">
           <div className="demo-blur-card">
-            <button
-              type="button"
+            <a
+              href={url}
+              target="_blank"
+              rel="noopener noreferrer"
               className="btn-demo-open-here"
-              aria-label={`${t('demo.view_here_hint')}: Orquestador IA`}
-              onClick={() => openProject('upcoming')}
+              aria-label={`${t('proj.visit_site')}: ${hostname}`}
             >
-              <i className="fa-solid fa-eye" aria-hidden="true" />
-              {t('demo.view_here')}
-            </button>
-            <span className="demo-blur-hint">{t('demo.view_here_hint')}</span>
+              <i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true" />
+              <span>{t('proj.visit_site')}</span>
+            </a>
+            <span className="demo-blur-hint">{t('demo.open_external')}</span>
           </div>
         </div>
       </div>
@@ -292,51 +304,6 @@ function ProjectCard({ project, delay }: { project: (typeof projects)[number]; d
   const { t } = useLang();
   const { ref: revealRef, visible: revealVisible } = useReveal<HTMLElement>();
   const { openProject, openDemo } = useDialogs();
-
-  if (project.upcoming) {
-    return (
-      <article
-        className={`project-card project-card--upcoming reveal${revealVisible ? ' visible' : ''}`}
-        aria-labelledby="proj-next-title"
-        ref={revealRef}
-      >
-        <div className="project-card-header">
-          <div className="project-number" aria-hidden="true">
-            {project.number}
-          </div>
-          <span className="upcoming-badge">{t('proj.upcoming_badge')}</span>
-        </div>
-
-        <UpcomingBlurPreview />
-
-        <div className="project-body">
-          <h3 id="proj-next-title" className="project-title">
-            {t('proj.upcoming.title')}
-          </h3>
-          <p className="project-desc">{t(project.descKey)}</p>
-          <div className="project-cta-group">
-            <button
-              className="btn btn-ghost btn-sm btn-project-detail"
-              aria-label="Ver detalles del próximo proyecto"
-              onClick={() => openProject(project.id)}
-            >
-              <i className="fa-solid fa-circle-info" aria-hidden="true" />
-              <span>{t('proj.view_details')}</span>
-            </button>
-            <a
-              href="https://github.com/Lain-Sthid-Ramirez-Rueda"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-ghost btn-sm"
-            >
-              <i className="fa-brands fa-github" aria-hidden="true" />
-              <span>{t('proj.follow_github')}</span>
-            </a>
-          </div>
-        </div>
-      </article>
-    );
-  }
 
   const titleId = `proj-${project.id}-title`;
 
@@ -377,6 +344,18 @@ function ProjectCard({ project, delay }: { project: (typeof projects)[number]; d
               <span>{t('proj.live_demo')}</span>
             </button>
           )}
+          {project.siteUrl && (
+            <a
+              href={project.siteUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-ghost btn-sm btn-project-demo"
+              aria-label={`${t('proj.visit_site')}: ${project.title}`}
+            >
+              <i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true" />
+              <span>{t('proj.visit_site')}</span>
+            </a>
+          )}
           {project.githubUrl && (
             <a
               href={project.githubUrl}
@@ -393,6 +372,8 @@ function ProjectCard({ project, delay }: { project: (typeof projects)[number]; d
 
       {project.demoUrl ? (
         <ProjectDemoEmbed project={project} />
+      ) : project.siteUrl ? (
+        <SitePreview project={project} />
       ) : project.id === 'appfocus' ? (
         <AppFocusBlurPreview project={project} />
       ) : null}
