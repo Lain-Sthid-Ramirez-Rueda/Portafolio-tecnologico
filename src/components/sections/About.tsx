@@ -2,7 +2,7 @@ import { useLang } from '../../i18n/LangContext';
 import { TransBreak } from '../../i18n/TransBreak';
 import { useReveal } from '../../hooks/useReveal';
 import { useDialogs } from '../../contexts/DialogsContext';
-import { certifications } from '../../data/certifications';
+import { certifications, honors, type Certification } from '../../data/certifications';
 import type { TranslationKey } from '../../i18n/translations';
 
 const experience: { role: TranslationKey; org: TranslationKey; date: TranslationKey }[] = [
@@ -11,11 +11,47 @@ const experience: { role: TranslationKey; org: TranslationKey; date: Translation
   { role: 'about.exp3_role', org: 'about.exp3_org', date: 'about.exp3_date' },
 ];
 
+function CredentialList({ items, className }: { items: Certification[]; className?: string }) {
+  const { t } = useLang();
+  const { openCert } = useDialogs();
+
+  return (
+    <ul className={`cert-list-new${className ? ` ${className}` : ''}`}>
+      {items.map((cert) => (
+        <li className="cert-item-card" key={cert.id}>
+          <div className="cert-item-icon-zone" aria-hidden="true">
+            <div className={`cert-icon-bg ${cert.iconBg}`}>
+              <i className={cert.icon} />
+            </div>
+          </div>
+          <div className="cert-item-info">
+            <span className={`cert-badge cert-badge-${cert.badgeVariant}`}>{t(cert.typeKey)}</span>
+            <h4 className="cert-item-title">{t(cert.titleKey)}</h4>
+            <p className="cert-item-issuer">
+              <span>{t(cert.issuerKey)}</span>
+            </p>
+          </div>
+          <button
+            type="button"
+            className="btn-view-cert"
+            aria-label={`${t('cert.view')}: ${t(cert.titleKey)}`}
+            title={t('cert.view')}
+            onClick={() =>
+              openCert({ url: cert.pdfUrl, title: `${t(cert.typeKey)} — ${t(cert.titleKey)}`, issuer: t(cert.issuerKey) })
+            }
+          >
+            <i className="fa-solid fa-eye" aria-hidden="true" />
+          </button>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export function About() {
   const { t } = useLang();
   const { ref: textRef, visible: textVisible } = useReveal<HTMLDivElement>();
   const { ref: asideRef, visible: asideVisible } = useReveal<HTMLDivElement>();
-  const { openCert } = useDialogs();
 
   return (
     <section className="about section" id="about" aria-labelledby="about-title">
@@ -62,6 +98,14 @@ export function About() {
               </ul>
             </div>
 
+            <div className="about-card cert-section-card honor-section-card">
+              <div className="about-card-icon" aria-hidden="true">
+                <i className="fa-solid fa-certificate" />
+              </div>
+              <h3>{t('about.honor_title')}</h3>
+              <CredentialList items={honors} className="honor-list" />
+            </div>
+
             <div className="about-card">
               <div className="about-card-icon" aria-hidden="true">
                 <i className="fa-solid fa-graduation-cap" />
@@ -77,33 +121,7 @@ export function About() {
               </div>
               <h3>{t('about.cert_title')}</h3>
 
-              <div className="cert-list-new">
-                {certifications.map((cert) => (
-                  <div className="cert-item-card" role="group" aria-label={t(cert.titleKey)} key={cert.id}>
-                    <div className="cert-item-icon-zone">
-                      <div className={`cert-icon-bg ${cert.iconBg}`}>
-                        <i className={cert.icon} />
-                      </div>
-                    </div>
-                    <div className="cert-item-info">
-                      <span className={`cert-badge cert-badge-${cert.badgeVariant}`}>{t(cert.typeKey)}</span>
-                      <h4 className="cert-item-title">{t(cert.titleKey)}</h4>
-                      <p className="cert-item-issuer">
-                        <span>{t(cert.issuerKey)}</span>
-                      </p>
-                    </div>
-                    <button
-                      className="btn-view-cert"
-                      aria-label={`Ver certificado de ${t(cert.titleKey)}`}
-                      onClick={() =>
-                        openCert({ url: cert.pdfUrl, title: `${t(cert.typeKey)} — ${t(cert.titleKey)}`, issuer: t(cert.issuerKey) })
-                      }
-                    >
-                      <i className="fa-solid fa-eye" aria-hidden="true" />
-                    </button>
-                  </div>
-                ))}
-              </div>
+              <CredentialList items={certifications} />
             </div>
 
             <div className="about-card">

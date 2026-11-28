@@ -5,8 +5,8 @@ import { useCounterAnim } from '../../hooks/useCounterAnim';
 import { useDialogs } from '../../contexts/DialogsContext';
 import { projects } from '../../data/projects';
 
-// Shipped projects listed in the portfolio (the "upcoming" placeholder doesn't count).
-const PROJECT_COUNT = projects.filter((p) => !p.upcoming).length;
+// Shipped projects listed in the portfolio.
+const PROJECT_COUNT = projects.length;
 
 function ProjectsStat() {
   const { ref, display } = useCounterAnim<HTMLSpanElement>(PROJECT_COUNT, '+');

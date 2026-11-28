@@ -53,7 +53,32 @@ describe('App', () => {
     expect(within(projects).getByText('congreso-sena.vercel.app')).toBeInTheDocument();
     expect(within(projects).getByText('proassist-r1q6.onrender.com')).toBeInTheDocument();
     expect(within(projects).getByText('appfocus-core-v3.0.sh')).toBeInTheDocument();
-    expect(within(projects).getByText('orchestrator.sandbox.py')).toBeInTheDocument();
+    expect(within(projects).getByText('app.ursaconsultores.com')).toBeInTheDocument();
+    expect(within(projects).queryByText('orchestrator.sandbox.py')).not.toBeInTheDocument();
+  });
+
+  it('links the URSA Consultores production platform instead of an upcoming placeholder', () => {
+    render(<App />);
+    const projects = document.getElementById('projects')!;
+    expect(within(projects).getByRole('heading', { name: 'URSA Consultores' })).toBeInTheDocument();
+    const links = within(projects).getAllByRole('link', { name: /Visit site/ });
+    expect(links.length).toBeGreaterThan(0);
+    for (const link of links) {
+      expect(link).toHaveAttribute('href', 'https://app.ursaconsultores.com');
+      expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+    }
+  });
+
+  // jsdom reports an English navigator.language, so the page renders in English here.
+  it('lists both SENA honorary recognitions with a document viewer button', () => {
+    render(<App />);
+    const about = document.getElementById('about')!;
+    expect(within(about).getByRole('heading', { name: 'Honors & Awards' })).toBeInTheDocument();
+    expect(within(about).getByRole('heading', { name: 'Developer of the official 2026 Congress website' })).toBeInTheDocument();
+    expect(within(about).getByRole('heading', { name: 'Outstanding performance in the ADSO program' })).toBeInTheDocument();
+    expect(
+      within(about).getByRole('button', { name: 'View document: Developer of the official 2026 Congress website' })
+    ).toBeInTheDocument();
   });
 
   it('does not mount any dialog until it has been opened (lazy-loaded)', () => {

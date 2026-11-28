@@ -12,8 +12,12 @@
 - Rol: Analista y Desarrollador de Software en formación. Desarrollador del sitio oficial del
   Congreso Virtual de Redes de Conocimiento 2026 del SENA (seleccionado por convocatoria,
   jul 2026 – actualidad).
-- Experiencia actual: Desarrollador de Software en URSA Consultores (plataforma interna de
-  verificación de antecedentes, https://app.ursaconsultores.com) y Colaborador en Desarrollo
+- Reconocimientos (SENA, Coordinación de Virtualización, Regional Distrito Capital, 2026):
+  (1) por su destacada participación como desarrollador del sitio web oficial del Congreso
+  Virtual de Redes de Conocimiento 2026; (2) por su destacado desempeño durante el proceso de
+  formación en ADSO.
+- Experiencia actual: Desarrollador de Software en URSA Consultores (plataforma web de
+  verificación de antecedentes en producción, https://app.ursaconsultores.com) y Colaborador en Desarrollo
   Web en FincaHouse (portal inmobiliario, https://fincahouse.com).
 - Formación: SENA — Tecnología en Análisis y Desarrollo de Software (ADSO). Fundación Carlos
   Slim — Diplomado en Fundamentos de Full Stack (453 h) y Desarrollador Front-End. Anthropic —
@@ -32,9 +36,9 @@
 
 ## Secciones (https://lainramirez.vercel.app/)
 - [Inicio](https://lainramirez.vercel.app/#hero): presentación, botones de descarga de CV (ES/EN) y contacto directo por WhatsApp.
-- [Sobre mí](https://lainramirez.vercel.app/#about): trayectoria, certificaciones y diplomados.
+- [Sobre mí](https://lainramirez.vercel.app/#about): trayectoria, experiencia, reconocimientos del SENA, certificaciones y diplomados.
 - [Habilidades](https://lainramirez.vercel.app/#skills): lenguajes, herramientas, IA y automatización, QA/testing y RPA, habilidades blandas.
-- [Proyectos](https://lainramirez.vercel.app/#projects): Sitio oficial del Congreso Virtual de Redes de Conocimiento 2026 del SENA (https://congreso-sena.vercel.app — React 19, TanStack Start, Supabase), ProAssist (chatbot de IA bilingüe sobre Groq API, Flask y Docker en Render) y APPFOCUS (gestor de productividad Deep Work con datos locales).
+- [Proyectos](https://lainramirez.vercel.app/#projects): Sitio oficial del Congreso Virtual de Redes de Conocimiento 2026 del SENA (https://congreso-sena.vercel.app — React 19, TanStack Start, Supabase), ProAssist (chatbot de IA bilingüe sobre Groq API, Flask y Docker en Render), APPFOCUS (gestor de productividad Deep Work con datos locales) y la plataforma de verificación de antecedentes de URSA Consultores (https://app.ursaconsultores.com).
 - [Contacto](https://lainramirez.vercel.app/#contact): formulario de contacto y enlaces directos (email, WhatsApp, LinkedIn, GitHub).
 
 ## Notas para agentes
