@@ -52,6 +52,7 @@ export function About() {
   const { t } = useLang();
   const { ref: textRef, visible: textVisible } = useReveal<HTMLDivElement>();
   const { ref: asideRef, visible: asideVisible } = useReveal<HTMLDivElement>();
+  const { ref: credRef, visible: credVisible } = useReveal<HTMLDivElement>();
 
   return (
     <section className="about section" id="about" aria-labelledby="about-title">
@@ -98,14 +99,6 @@ export function About() {
               </ul>
             </div>
 
-            <div className="about-card cert-section-card honor-section-card">
-              <div className="about-card-icon" aria-hidden="true">
-                <i className="fa-solid fa-certificate" />
-              </div>
-              <h3>{t('about.honor_title')}</h3>
-              <CredentialList items={honors} className="honor-list" />
-            </div>
-
             <div className="about-card">
               <div className="about-card-icon" aria-hidden="true">
                 <i className="fa-solid fa-graduation-cap" />
@@ -115,15 +108,6 @@ export function About() {
               <span className="about-card-badge">{t('about.edu_status')}</span>
             </div>
 
-            <div className="about-card cert-section-card">
-              <div className="about-card-icon" aria-hidden="true">
-                <i className="fa-solid fa-award" />
-              </div>
-              <h3>{t('about.cert_title')}</h3>
-
-              <CredentialList items={certifications} />
-            </div>
-
             <div className="about-card">
               <div className="about-card-icon" aria-hidden="true">
                 <i className="fa-solid fa-language" />
@@ -131,6 +115,25 @@ export function About() {
               <h3>{t('about.lang_title')}</h3>
               <p>{t('about.lang_desc')}</p>
             </div>
+          </div>
+        </div>
+
+        {/* Credentials sit full-width below the text/aside pair so neither column outgrows the other. */}
+        <div className={`about-credentials reveal${credVisible ? ' visible' : ''}`} ref={credRef}>
+          <div className="about-card cert-section-card honor-section-card">
+            <div className="about-card-icon" aria-hidden="true">
+              <i className="fa-solid fa-certificate" />
+            </div>
+            <h3>{t('about.honor_title')}</h3>
+            <CredentialList items={honors} className="honor-list" />
+          </div>
+
+          <div className="about-card cert-section-card">
+            <div className="about-card-icon" aria-hidden="true">
+              <i className="fa-solid fa-award" />
+            </div>
+            <h3>{t('about.cert_title')}</h3>
+            <CredentialList items={certifications} />
           </div>
         </div>
       </div>
