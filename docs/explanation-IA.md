@@ -775,3 +775,13 @@ In the 2×2 grid layout, having live demo frames only on Card 01 (`congreso`) an
 **Content** (user-confirmed dates): Congreso `Jul 2026 – Nov 2026`; URSA Consultores and FincaHouse `2026` (ES/EN `about.exp*_date`). Present-tense role sentences switched to past in `about.p1`, `about.p2`, `proj.congreso.desc` (ES/EN), the Congreso and URSA "Mi Rol" paragraphs in `projects.ts`, the AI terminal `experience` output and `public/llms.txt`. `worksFor` removed from the Person JSON-LD (it asserts current employment); the ld+json block is non-executable → no CSP hash change.
 
 **Verification**: TSX/TS transpile with 0 diagnostics; CSS braces balanced; Vercel preview build is the build check (npm registry unreachable here).
+
+### 7.30. About Section Type Scale Raised (Phase 31)
+
+**Problem**: the About cards used 0.58–0.9 rem text (9.3–14.4 px): card titles 14.4 px, card copy 13.1 px, experience org 12.8 px, dates/badges 10.6 px, credential badges 9.3 px — below comfortable reading size.
+
+**New scale** (rem at 16 px root): body `.about-desc` 1.0625 (17 px, line-height 1.75); `.about-card h3` 1.125 (18 px); `.about-card p`, `.exp-role` 1 (16 px); `.exp-org`, `.cert-item-title` 0.9375 (15 px); `.cert-item-issuer` 0.875 (14 px); `.exp-date`, `.about-card-badge`, `.tag` 0.8125 (13 px); `.cert-badge` 0.6875 (11 px, uppercase mono). Minimum text size in the section: 11 px (was 9.3 px); every reading-text element ≥ 14 px.
+
+**Spacing scaled with it**: `.about-card` padding `--space-xl`; icon tiles 44 px; `.exp-list` gap `--space-md`, `.exp-item` gap 4 px / indent 16 px; `.cert-item-card` padding 14×16 px, icons 42 px; `.btn-view-cert` 2.5 rem (40 px hit target, icon 0.9 rem) with text clearance 2.75 rem; tag padding 0.4×0.95 rem. Letter-spacing on mono meta reduced (0.05 → 0.02–0.03 em) since larger sizes need less tracking.
+
+**Scope**: all selectors are used only by `About.tsx` (grep-verified). Colours unchanged → existing AAA contrast results still hold (contrast is size-independent; larger text only adds margin).

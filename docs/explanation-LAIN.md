@@ -493,3 +493,9 @@ Estos archivos están sueltos en la raíz del proyecto porque los navegadores, G
     - **Diseño por filas, todas parejas:** arriba tu texto en dos columnas equilibradas; en medio Experiencia a la izquierda y Educación + Idiomas a la derecha (miden lo mismo sin estirar nada); abajo Reconocimientos y Certificaciones en dos columnas. En celular todo queda en una columna.
     - **Fechas:** Congreso SENA "Jul 2026 – Nov 2026"; URSA Consultores y FincaHouse "2026".
     - **Textos en pasado:** "Sobre mí", la ficha del Congreso y la de URSA, la terminal IA y la información para buscadores ya no dicen que sigues ahí.
+
+46. **Letras más grandes en "Sobre mí" (Fase 31):**
+
+    **Qué pasaba:** los textos de las tarjetas eran muy pequeños; las fechas y etiquetas medían unos 10 px y las de los certificados 9 px.
+
+    **Qué hice:** subí toda la escala: el texto principal pasa a 17 px, los títulos de tarjeta a 18 px, los cargos y textos de tarjeta a 16 px, organizaciones y certificados a 15 px, y fechas y etiquetas a 13 px. También di más aire a las tarjetas y agrandé el botón del ojo (más fácil de tocar en celular). Los colores no cambiaron.
