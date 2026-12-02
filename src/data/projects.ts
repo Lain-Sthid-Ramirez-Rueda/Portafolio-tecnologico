@@ -56,7 +56,7 @@ export const projects: Project[] = [
         {
           type: 'paragraph',
           title: 'Mi Rol',
-          text: 'Fui seleccionado como aprendiz mediante convocatoria y pruebas técnicas para desarrollar el sitio. Estoy a cargo de su desarrollo de principio a fin: levanto los requisitos con el comité organizador, implemento las funcionalidades y aplico los cambios que se solicitan a lo largo de la convocatoria (resultados, pósteres aprobados, programación y salas).',
+          text: 'Fui seleccionado como aprendiz mediante convocatoria y pruebas técnicas para desarrollar el sitio. Entre julio y noviembre de 2026 estuve a cargo de su desarrollo de principio a fin: levanté los requisitos con el comité organizador, implementé las funcionalidades y apliqué los cambios que se solicitaron a lo largo de la convocatoria (resultados, pósteres aprobados, programación y salas).',
         },
         {
           type: 'list',
@@ -215,7 +215,7 @@ export const projects: Project[] = [
         {
           type: 'paragraph',
           title: 'Mi Rol',
-          text: 'Soy desarrollador de software del proyecto: construyo la interfaz de usuario y el backend, realizo pruebas funcionales de cada flujo y corrijo los errores detectados antes de publicar.',
+          text: 'Fui desarrollador de software del proyecto en 2026: construí la interfaz de usuario y el backend, realicé pruebas funcionales de cada flujo y corregí los errores detectados antes de publicar.',
         },
         {
           type: 'paragraph',

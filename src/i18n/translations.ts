@@ -31,9 +31,9 @@ export const translations = {
     'about.label': 'Sobre mí',
     'about.title': 'Del requisito\nal producto.',
     'about.p1':
-      'Soy aprendiz de Tecnología en Análisis y Desarrollo de Software en el SENA, con enfoque en QA y testing de software, y estoy disponible para contrato de aprendizaje desde ya. Fui seleccionado mediante convocatoria y pruebas técnicas para desarrollar el sitio oficial del Congreso Virtual de Redes de Conocimiento 2026, y estoy a cargo de su desarrollo y de cada cambio que solicita el comité organizador. Por ese trabajo, y por mi desempeño durante la formación, el SENA me otorgó dos reconocimientos en 2026.',
+      'Soy aprendiz de Tecnología en Análisis y Desarrollo de Software en el SENA, con enfoque en QA y testing de software, y estoy disponible para contrato de aprendizaje desde ya. Fui seleccionado mediante convocatoria y pruebas técnicas para desarrollar el sitio oficial del Congreso Virtual de Redes de Conocimiento 2026, y entre julio y noviembre de 2026 estuve a cargo de su desarrollo y de cada cambio que solicitó el comité organizador. Por ese trabajo, y por mi desempeño durante la formación, el SENA me otorgó dos reconocimientos en 2026.',
     'about.p2':
-      'También desarrollo la plataforma web de verificación de antecedentes de URSA Consultores (app.ursaconsultores.com), de la interfaz al backend, y colaboro en FincaHouse, un portal inmobiliario del occidente antioqueño. Trabajo principalmente con React y TypeScript en el frontend, y con Python para integrar modelos de lenguaje (LLMs) en aplicaciones reales, como mi asistente ProAssist.',
+      'En 2026 también desarrollé la plataforma web de verificación de antecedentes de URSA Consultores (app.ursaconsultores.com), de la interfaz al backend, y colaboré en FincaHouse, un portal inmobiliario del occidente antioqueño. Trabajo principalmente con React y TypeScript en el frontend, y con Python para integrar modelos de lenguaje (LLMs) en aplicaciones reales, como mi asistente ProAssist.',
     'about.p3':
       'La calidad es parte de mi forma de trabajar: conozco los niveles de prueba (unitarias, de integración y E2E), las pruebas funcionales, de regresión y de humo, las pruebas de aceptación de usuario (UAT), el reporte de bugs y el CI/CD con GitHub Actions, y pruebo cada cambio antes de publicarlo. También automatizo tareas repetitivas (RPA y flujos de trabajo). Aprendo rápido: en cada proyecto incorporo una tecnología nueva y la llevo hasta producción.',
     'about.p4':
@@ -68,13 +68,13 @@ export const translations = {
     'about.exp_title': 'Experiencia',
     'about.exp1_role': 'Desarrollador Web (Aprendiz)',
     'about.exp1_org': 'SENA · Congreso Virtual de Redes de Conocimiento 2026',
-    'about.exp1_date': 'Jul 2026 – Actualidad',
+    'about.exp1_date': 'Jul 2026 – Nov 2026',
     'about.exp2_role': 'Desarrollador de Software',
     'about.exp2_org': 'URSA Consultores',
-    'about.exp2_date': 'Actualidad',
+    'about.exp2_date': '2026',
     'about.exp3_role': 'Colaborador en Desarrollo Web',
     'about.exp3_org': 'FincaHouse',
-    'about.exp3_date': 'Actualidad',
+    'about.exp3_date': '2026',
     'about.lang_title': 'Idiomas',
     'about.lang_desc': 'Español — Nativo | Inglés — B1',
 
@@ -121,7 +121,7 @@ export const translations = {
     'projects.title': 'Lo que he construido',
     'proj.view_details': 'Ver detalles',
     'proj.congreso.desc':
-      'Sitio oficial del Congreso Virtual de Redes de Conocimiento 2026 del SENA, que desarrollo desde que fui seleccionado por convocatoria. Agenda de 3 días, galería de pósteres con votación en vivo, visor PDF y diseño institucional bilingüe y accesible. Reconocido por el SENA por este desarrollo.',
+      'Sitio oficial del Congreso Virtual de Redes de Conocimiento 2026 del SENA, que desarrollé tras ser seleccionado por convocatoria. Agenda de 3 días, galería de pósteres con votación en vivo, visor PDF y diseño institucional bilingüe y accesible. Reconocido por el SENA por este desarrollo.',
     'proj.appfocus.desc':
       'Gestor de productividad basado en la metodología Deep Work. Organiza el día en bloques por categoría, calcula en tiempo real qué porcentaje de lo planeado se cumplió y guarda los datos solo en el navegador.',
     'proj.proassist.desc':
@@ -205,9 +205,9 @@ export const translations = {
     'about.label': 'About me',
     'about.title': 'From requirement\nto product.',
     'about.p1':
-      'I am a Software Analysis and Development Technology apprentice at SENA, focused on software QA and testing, and available for an apprenticeship contract right away. I was selected through an open call and technical tests to build the official website of SENA’s 2026 Virtual Knowledge Networks Congress, and I am responsible for its development and every change the organizing committee requests. For that work, and for my performance during the program, SENA granted me two honorary recognitions in 2026.',
+      'I am a Software Analysis and Development Technology apprentice at SENA, focused on software QA and testing, and available for an apprenticeship contract right away. I was selected through an open call and technical tests to build the official website of SENA’s 2026 Virtual Knowledge Networks Congress, and from July to November 2026 I was responsible for its development and every change the organizing committee requested. For that work, and for my performance during the program, SENA granted me two honorary recognitions in 2026.',
     'about.p2':
-      'I also build URSA Consultores’ background-check web platform (app.ursaconsultores.com), from the interface to the backend, and contribute to FincaHouse, a real-estate portal for western Antioquia. I work mainly with React and TypeScript on the frontend, and with Python to integrate large language models (LLMs) into real applications, such as my ProAssist assistant.',
+      'In 2026 I also built URSA Consultores’ background-check web platform (app.ursaconsultores.com), from the interface to the backend, and contributed to FincaHouse, a real-estate portal for western Antioquia. I work mainly with React and TypeScript on the frontend, and with Python to integrate large language models (LLMs) into real applications, such as my ProAssist assistant.',
     'about.p3':
       'Quality is part of how I work: I know the testing levels (unit, integration, and E2E), functional, regression, and smoke testing, user acceptance testing (UAT), bug reporting, and CI/CD with GitHub Actions, and I test every change before publishing it. I also automate repetitive tasks (RPA and workflows). I learn fast: in each project I pick up a new technology and take it all the way to production.',
     'about.p4':
@@ -242,13 +242,13 @@ export const translations = {
     'about.exp_title': 'Experience',
     'about.exp1_role': 'Web Developer (Apprentice)',
     'about.exp1_org': 'SENA · 2026 Virtual Knowledge Networks Congress',
-    'about.exp1_date': 'Jul 2026 – Present',
+    'about.exp1_date': 'Jul 2026 – Nov 2026',
     'about.exp2_role': 'Software Developer',
     'about.exp2_org': 'URSA Consultores',
-    'about.exp2_date': 'Present',
+    'about.exp2_date': '2026',
     'about.exp3_role': 'Web Development Contributor',
     'about.exp3_org': 'FincaHouse',
-    'about.exp3_date': 'Present',
+    'about.exp3_date': '2026',
     'about.lang_title': 'Languages',
     'about.lang_desc': 'Spanish — Native | English — B1',
 
@@ -295,7 +295,7 @@ export const translations = {
     'projects.title': 'What I have built',
     'proj.view_details': 'View details',
     'proj.congreso.desc':
-      'Official website of SENA’s 2026 Virtual Knowledge Networks Congress, which I have been building since I was selected through an open call. Three-day schedule, poster gallery with live voting, built-in PDF viewer, and a bilingual, accessible institutional design. Recognized by SENA for this work.',
+      'Official website of SENA’s 2026 Virtual Knowledge Networks Congress, which I built after being selected through an open call. Three-day schedule, poster gallery with live voting, built-in PDF viewer, and a bilingual, accessible institutional design. Recognized by SENA for this work.',
     'proj.appfocus.desc':
       'Productivity app based on the Deep Work methodology. It organizes the day into blocks by category, shows in real time how much of the plan was completed, and keeps all data in the browser only.',
     'proj.proassist.desc':

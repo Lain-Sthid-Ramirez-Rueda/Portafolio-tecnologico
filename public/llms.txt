@@ -11,12 +11,12 @@
 ## Perfil
 - Rol: Analista y Desarrollador de Software en formación. Desarrollador del sitio oficial del
   Congreso Virtual de Redes de Conocimiento 2026 del SENA (seleccionado por convocatoria,
-  jul 2026 – actualidad).
+  jul 2026 – nov 2026).
 - Reconocimientos (SENA, Coordinación de Virtualización, Regional Distrito Capital, 2026):
   (1) por su destacada participación como desarrollador del sitio web oficial del Congreso
   Virtual de Redes de Conocimiento 2026; (2) por su destacado desempeño durante el proceso de
   formación en ADSO.
-- Experiencia actual: Desarrollador de Software en URSA Consultores (plataforma web de
+- Experiencia (2026): Desarrollador de Software en URSA Consultores (plataforma web de
   verificación de antecedentes en producción, https://app.ursaconsultores.com) y Colaborador en Desarrollo
   Web en FincaHouse (portal inmobiliario, https://fincahouse.com).
 - Formación: SENA — Tecnología en Análisis y Desarrollo de Software (ADSO). Fundación Carlos
