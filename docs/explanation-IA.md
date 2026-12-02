@@ -745,3 +745,19 @@ In the 2×2 grid layout, having live demo frames only on Card 01 (`congreso`) an
 **Scope check**: `grep -rl <CC>` over `public/`, `src/`, `docs/` → no matches; both CV PDFs also return 0. The original files remain in Git history (commit `158525d`); rewriting history was not done.
 
 **No code, CSP or header changes.**
+
+### 7.28. "About" Section Rebalanced: Equal-Height Columns + Full-Width Credentials Row (Phase 29)
+
+**Problem**: after Phase 27 the aside held 5 cards (Experience, Honors, Education, Certifications, Languages). Measured at 980 px viewport: text column 756 px vs aside 1,057 px; on desktop the 360 px aside was far taller than the text, leaving a large empty block under the tags. On tablet (2-col aside grid) Education was stretched to the Certifications row height (519 px) with mostly empty content, and Languages sat alone on a third row.
+
+**Structure** (`About.tsx`): the aside now holds only the three short cards (Experience, Education, Languages). Honors and Certifications move to a new sibling `div.about-credentials` rendered after `.about-grid`, with its own `useReveal` ref. DOM order, headings and the `CredentialList` component are unchanged, so the `#about` test (honors headings + viewer button) still holds.
+
+**CSS** (`global.css`):
+- `.about-grid { align-items: stretch }` + `.about-aside > .about-card:last-child { flex-grow: 1 }` → both columns end on the same baseline. Measured in a 1366 px frame with the new rules: text 926 px = aside 926 px.
+- `.about-credentials`: 1-col stack of the two cards, `margin-top: var(--space-2xl)`. Inside it, `.cert-list-new` becomes `grid-template-columns: repeat(2, minmax(0,1fr))`; an odd last item spans both tracks but is centred at single-track width: `width: calc((100% - var(--space-sm))/2)`. Titles wrap (`white-space: normal`) with `padding-right: 2.25rem` to clear the absolutely-positioned eye button — no more ellipsis truncation.
+- ≤1024 px: aside grid with areas `"exp edu" "exp lang"` (Experience spans 2 rows; Education + Languages stack beside it) → no stretched-empty cards.
+- ≤768 px: aside and credential lists collapse to 1 column; areas reset; odd-item centring reset to full width.
+
+**Unchanged**: colours/contrast (no new colours), focus styles, CSP/headers, data and translations.
+
+**Verification**: TSX transpiles with 0 diagnostics; CSS braces balanced. Layout checked on the live site by injecting the same DOM move + CSS (tablet 980 px screenshots: balanced 2-col rows; desktop 1366 px measured equal column heights). Full `npm test`/build could not run in this environment (npm registry unreachable); Vercel's preview build is the build check.

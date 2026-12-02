@@ -471,3 +471,16 @@ Estos archivos están sueltos en la raíz del proyecto porque los navegadores, G
     **Comprobado:** el número ya no aparece en esos PDF (ni siquiera copiando el texto), ni en tus CV ni en ningún otro archivo de la página.
 
     **Ojo:** los PDF viejos siguen guardados en el historial de GitHub (el repo es público). No es fácil de encontrar, pero si quieres borrarlos también de ahí, se puede reescribir el historial; dímelo.
+
+44. **"Sobre mí" ordenado y simétrico (Fase 29):**
+
+    **Qué pasaba:** al agregar los reconocimientos, la columna derecha quedó con 5 tarjetas, mucho más alta que tu texto. En computador quedaba un gran espacio vacío debajo de las etiquetas, y en tablet la tarjeta de "Educación" se estiraba hasta quedar medio vacía y "Idiomas" quedaba sola.
+
+    **Qué hice:**
+    - **Arriba:** tu texto a la izquierda y, a la derecha, solo las tarjetas cortas (Experiencia, Educación e Idiomas). Las dos columnas terminan exactamente a la misma altura.
+    - **Abajo, a todo el ancho:** "Reconocimientos" y "Certificaciones & Diplomados", con los documentos en 2 columnas parejas. Si queda un número impar, el último se centra.
+    - **Títulos completos:** ya no se cortan con "…"; ahora se leen enteros.
+    - **Tablet:** Experiencia a la izquierda y Educación + Idiomas apiladas a la derecha, sin tarjetas estiradas ni vacías.
+    - **Celular:** todo en una columna, como antes.
+
+    No cambié colores, textos ni datos; solo el orden y la distribución.

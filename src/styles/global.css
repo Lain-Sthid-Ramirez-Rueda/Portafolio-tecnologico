@@ -893,11 +893,13 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
 .about { background: var(--clr-surface-1); }
 [data-theme="light"] .about { background: #fff; }
 
+/* Both columns stretch to the same height; the aside's last card absorbs any leftover space so
+   the two columns end on the same line (no empty block under the shorter one). */
 .about-grid {
   display: grid;
   grid-template-columns: 1fr 360px;
   gap: var(--space-3xl);
-  align-items: start;
+  align-items: stretch;
 }
 
 .about-desc { color: var(--clr-on-surface-med); line-height: 1.82; margin-bottom: var(--space-lg); font-size: 1rem; }
@@ -919,6 +921,28 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
 .tag:hover { color: var(--clr-primary); border-color: var(--clr-border-hover); transform: translateY(-2px); }
 
 .about-aside { display: flex; flex-direction: column; gap: var(--space-md); }
+.about-aside > .about-card:last-child { flex-grow: 1; }
+
+/* Credentials (honors + certifications): full-width row under the text/aside pair, items in a
+   balanced 2-column grid. An odd last item is centred at single-column width to keep symmetry. */
+.about-credentials {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+  margin-top: var(--space-2xl);
+}
+.about-credentials .cert-list-new {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.about-credentials .cert-list-new > li:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: calc((100% - var(--space-sm)) / 2);
+}
+/* Wider cells → titles wrap instead of being cut with an ellipsis; text keeps clear of the eye button. */
+.about-credentials .cert-item-title { white-space: normal; }
+.about-credentials .cert-item-info { padding-right: 2.25rem; }
 
 .about-card {
   padding: var(--space-lg);
@@ -2174,7 +2198,15 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
   .profile-card { width: 270px; }
   .chip-python { right: -42px; }
   .about-grid { grid-template-columns: 1fr; }
-  .about-aside { display: grid; grid-template-columns: repeat(2, 1fr); }
+  /* Tablet: Experience (tallest) on the left spanning two rows; Education + Languages stacked right. */
+  .about-aside {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "exp edu" "exp lang";
+  }
+  .about-aside > :nth-child(1) { grid-area: exp; }
+  .about-aside > :nth-child(2) { grid-area: edu; }
+  .about-aside > :nth-child(3) { grid-area: lang; }
   .projects-grid { grid-template-columns: repeat(2, 1fr); }
   .contact-grid { grid-template-columns: 1fr; gap: var(--space-2xl); }
   .contact-links-grid { grid-template-columns: 1fr; }
@@ -2208,7 +2240,10 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
   .skill-category:nth-child(3)::before { font-size: 4rem; bottom: -0.25rem; right: 0.5rem; }
   .skill-category:nth-child(5)::before { font-size: 4rem; bottom: -0.25rem; right: 0.5rem; }
   .projects-grid { grid-template-columns: 1fr; }
-  .about-aside   { grid-template-columns: 1fr; }
+  .about-aside   { grid-template-columns: 1fr; grid-template-areas: none; }
+  .about-aside > :nth-child(n) { grid-area: auto; }
+  .about-credentials .cert-list-new { grid-template-columns: 1fr; }
+  .about-credentials .cert-list-new > li:last-child:nth-child(odd) { width: auto; justify-self: stretch; }
   .soft-grid     { grid-template-columns: repeat(2, 1fr); }
 
   .hero-title { font-size: clamp(3rem, 14vw, 5rem); }
