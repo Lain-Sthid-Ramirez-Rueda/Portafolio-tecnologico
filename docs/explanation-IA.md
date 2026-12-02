@@ -735,3 +735,13 @@ In the 2×2 grid layout, having live demo frames only on Card 01 (`congreso`) an
 **SEO / agents**: Person JSON-LD gets `"award": [2 strings]` (non-executable `application/ld+json` → no CSP hash change); `public/llms.txt` updated; AI terminal gains `awards`, `projects` lists URSA.
 
 **Verification**: CSP — the 3 inline-script SHA-256 hashes recomputed from `dist/index.html` all still match `vercel.json`. `npm test` 16/16 (2 new tests: URSA links carry the right `href`/`rel`; both honors + viewer button render — jsdom renders English), lint 0 errors (5 pre-existing warnings), build 0 errors. Playwright screenshots at 1366px and Pixel 7, dark and light: no horizontal overflow, icons render, PDF viewer dialog opens with the correct title/issuer.
+
+### 7.27. National ID Redacted from the SENA Recognition PDFs (Phase 28)
+
+**Problem**: the two Phase 27 PDFs (`public/assets/docs/reconocimiento-sena-*.pdf`) were published byte-for-byte and printed the user's national ID number (CC) under the name — publicly downloadable from the live site.
+
+**Change**: both files replaced in place (same paths → `honors[].pdfUrl`, JSON-LD, `llms.txt` and the viewer need no change). Each page was rasterized at 200 dpi with `pdftoppm`; the CC line's bounding box (from `pdftotext -bbox`: x 286–370 pt, ~18 pt tall) was filled with the sampled background colour; the image was re-wrapped as a single-page PDF at 200 dpi (page 642.96×453.6 pt ≈ original 642.86×453.54 pt). The output contains **no text layer**, so the number is not recoverable by copy/extract: `pdftotext … | grep -c <CC>` → 0 for both. Sizes: ~267 KB and ~273 KB (originals ~718 KB / ~592 KB).
+
+**Scope check**: `grep -rl <CC>` over `public/`, `src/`, `docs/` → no matches; both CV PDFs also return 0. The original files remain in Git history (commit `158525d`); rewriting history was not done.
+
+**No code, CSP or header changes.**
