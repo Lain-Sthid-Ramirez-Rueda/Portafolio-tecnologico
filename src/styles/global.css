@@ -908,19 +908,20 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
    two columns end at most one text line apart (lines are indivisible). */
 .about-body .about-desc { margin-bottom: var(--space-md); orphans: 2; widows: 2; }
 
-.about-desc { color: var(--clr-on-surface-med); line-height: 1.82; margin-bottom: var(--space-lg); font-size: 1rem; }
+/* Type scale (Phase 31): body 17 px · card titles 18 px · card text 16 px · secondary 15 px · meta ≥ 13 px. */
+.about-desc { color: var(--clr-on-surface-med); line-height: 1.75; margin-bottom: var(--space-lg); font-size: 1.0625rem; }
 
 .about-tags { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-xl); }
 
 .tag {
-  padding: 0.32rem 0.82rem;
+  padding: 0.4rem 0.95rem;
   border-radius: var(--radius-full);
   background: var(--clr-surface-3);
   border: 1px solid var(--clr-border);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.8125rem;
   color: var(--clr-on-surface-med);
-  letter-spacing: 0.05em;
+  letter-spacing: 0.03em;
   transition: color var(--dur-fast), border-color var(--dur-fast), transform var(--dur-fast) var(--ease-spring);
 }
 
@@ -957,10 +958,10 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
 }
 /* Wider cells → titles wrap instead of being cut with an ellipsis; text keeps clear of the eye button. */
 .about-credentials .cert-item-title { white-space: normal; }
-.about-credentials .cert-item-info { padding-right: 2.25rem; }
+.about-credentials .cert-item-info { padding-right: 2.75rem; }
 
 .about-card {
-  padding: var(--space-lg);
+  padding: var(--space-xl);
   background: var(--clr-surface-2);
   border: 1px solid var(--clr-border);
   border-radius: var(--radius-lg);
@@ -970,26 +971,26 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
 .about-card:hover { border-color: var(--clr-border-hover); transform: translateY(-4px); box-shadow: var(--shadow-sm); }
 
 .about-card-icon {
-  width: 38px; height: 38px;
+  width: 44px; height: 44px;
   border-radius: var(--radius-xs);
   background: var(--clr-primary-glow);
   display: flex; align-items: center; justify-content: center;
   color: var(--clr-primary);
-  font-size: 1rem;
-  margin-bottom: var(--space-xs);
+  font-size: 1.15rem;
+  margin-bottom: var(--space-sm);
 }
 
-.about-card h3 { font-size: 0.9rem; font-weight: 600; color: var(--clr-on-surface); margin-bottom: 6px; }
-.about-card p { font-size: 0.82rem; color: var(--clr-on-surface-med); line-height: 1.6; margin-bottom: var(--space-xs); }
-.about-card-badge { font-family: var(--font-mono); font-size: 0.66rem; color: var(--clr-primary); letter-spacing: 0.05em; }
+.about-card h3 { font-size: 1.125rem; font-weight: 600; color: var(--clr-on-surface); line-height: 1.3; margin-bottom: var(--space-sm); }
+.about-card p { font-size: 1rem; color: var(--clr-on-surface-med); line-height: 1.6; margin-bottom: var(--space-xs); }
+.about-card-badge { font-family: var(--font-mono); font-size: 0.8125rem; line-height: 1.6; color: var(--clr-primary); letter-spacing: 0.02em; }
 
 /* Experience list — reuses the about-card type scale and the exact colors already contrast-checked
    for .about-card h3 / p / .about-card-badge (light-theme overrides below mirror theirs). */
-.exp-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-sm); }
-.exp-item { display: flex; flex-direction: column; gap: 2px; padding-left: 12px; border-left: 2px solid var(--clr-border); }
-.exp-role { font-size: 0.85rem; font-weight: 600; color: var(--clr-on-surface); line-height: 1.4; }
-.exp-org  { font-size: 0.8rem; color: var(--clr-on-surface-med); line-height: 1.5; }
-.exp-date { font-family: var(--font-mono); font-size: 0.66rem; color: var(--clr-primary); letter-spacing: 0.05em; }
+.exp-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-md); }
+.exp-item { display: flex; flex-direction: column; gap: 4px; padding-left: 16px; border-left: 2px solid var(--clr-border); }
+.exp-role { font-size: 1rem; font-weight: 600; color: var(--clr-on-surface); line-height: 1.4; }
+.exp-org  { font-size: 0.9375rem; color: var(--clr-on-surface-med); line-height: 1.5; }
+.exp-date { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--clr-primary); letter-spacing: 0.02em; }
 
 .cert-list-new {
   list-style: none;
@@ -1003,8 +1004,8 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
 .cert-item-card {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 10px 12px;
+  gap: 14px;
+  padding: 14px 16px;
   background: var(--clr-surface-3);
   border: 1px solid var(--clr-border);
   border-radius: var(--radius-md);
@@ -1027,8 +1028,8 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
 }
 
 .cert-icon-bg {
-  width: 38px;
-  height: 38px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -1073,7 +1074,7 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
 
 .cert-badge {
   font-family: var(--font-mono);
-  font-size: 0.58rem;
+  font-size: 0.6875rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -1102,23 +1103,23 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
 }
 
 .honor-list .cert-item-info {
-  padding-right: 2.25rem;
+  padding-right: 2.75rem;
 }
 
 .cert-item-title {
-  font-size: 0.82rem;
+  font-size: 0.9375rem;
   font-weight: 600;
   color: var(--clr-on-surface);
-  line-height: 1.3;
+  line-height: 1.35;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .cert-item-issuer {
-  font-size: 0.72rem;
+  font-size: 0.875rem;
   color: var(--clr-on-surface-med);
-  line-height: 1.2;
+  line-height: 1.4;
 }
 
 /* ──────────── 11. SKILLS ──────────── */
@@ -2978,13 +2979,13 @@ html {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 2rem;
-  height: 2rem;
+  width: 2.5rem;
+  height: 2.5rem;
   border: 1px solid var(--clr-border-hover);
   border-radius: 50%;
   background: var(--clr-surface-3);
   color: var(--clr-primary);
-  font-size: 0.75rem;
+  font-size: 0.9rem;
   cursor: pointer;
   transition: background var(--dur-fast) var(--ease-out),
               transform var(--dur-fast) var(--ease-out),
