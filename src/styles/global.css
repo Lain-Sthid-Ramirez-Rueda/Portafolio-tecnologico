@@ -904,7 +904,9 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
 
 /* Paragraphs flow into two balanced newspaper columns (column-fill: balance is the default). */
 .about-body { column-count: 2; column-gap: var(--space-2xl); }
-.about-body .about-desc { margin-bottom: var(--space-md); }
+/* A paragraph never splits across the two columns (keeps reading flow; the columns stay
+   within one short paragraph of each other). */
+.about-body .about-desc { margin-bottom: var(--space-md); break-inside: avoid; }
 
 .about-desc { color: var(--clr-on-surface-med); line-height: 1.82; margin-bottom: var(--space-lg); font-size: 1rem; }
 
