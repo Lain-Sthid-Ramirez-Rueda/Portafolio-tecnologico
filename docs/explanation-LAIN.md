@@ -484,3 +484,12 @@ Estos archivos están sueltos en la raíz del proyecto porque los navegadores, G
     - **Celular:** todo en una columna, como antes.
 
     No cambié colores, textos ni datos; solo el orden y la distribución.
+
+45. **"Sobre mí" con diseño parejo de verdad y fechas corregidas (Fase 30):**
+
+    **Qué pasaba:** para igualar las columnas, la tarjeta de "Idiomas" se estiraba y quedaba con un espacio vacío enorme. Además, tus tres experiencias decían "Actualidad".
+
+    **Qué hice:**
+    - **Diseño por filas, todas parejas:** arriba tu texto en dos columnas equilibradas; en medio Experiencia a la izquierda y Educación + Idiomas a la derecha (miden lo mismo sin estirar nada); abajo Reconocimientos y Certificaciones en dos columnas. En celular todo queda en una columna.
+    - **Fechas:** Congreso SENA "Jul 2026 – Nov 2026"; URSA Consultores y FincaHouse "2026".
+    - **Textos en pasado:** "Sobre mí", la ficha del Congreso y la de URSA, la terminal IA y la información para buscadores ya no dicen que sigues ahí.

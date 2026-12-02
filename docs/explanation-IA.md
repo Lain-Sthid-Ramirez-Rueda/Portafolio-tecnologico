@@ -761,3 +761,17 @@ In the 2×2 grid layout, having live demo frames only on Card 01 (`congreso`) an
 **Unchanged**: colours/contrast (no new colours), focus styles, CSP/headers, data and translations.
 
 **Verification**: TSX transpiles with 0 diagnostics; CSS braces balanced. Layout checked on the live site by injecting the same DOM move + CSS (tablet 980 px screenshots: balanced 2-col rows; desktop 1366 px measured equal column heights). Full `npm test`/build could not run in this environment (npm registry unreachable); Vercel's preview build is the build check.
+
+### 7.29. About Section as Symmetric Rows + Experience Dates Closed (Phase 30)
+
+**Problem with Phase 29**: equal column heights were forced with `.about-aside > .about-card:last-child { flex-grow: 1 }`. At desktop width the text column (926 px) exceeded the natural aside height (~740 px), so the Languages card was stretched by ~190 px of empty surface. Separately, all three experience entries still read "Actualidad/Present".
+
+**Layout** — every row is symmetric by construction, at every breakpoint > 768 px:
+1. `.about-grid` is a single track (`minmax(0,1fr)`), gap `--space-2xl`. Heading, then `.about-body` (new wrapper of `p1–p4`) with `column-count: 2; column-gap: var(--space-2xl)` — CSS multi-column balancing (columns end at the same height; `orphans: 2; widows: 2`, so a paragraph that continues in the next column keeps ≥ 2 lines on each side and the columns end at most one 29 px line apart). Rejected alternatives: `break-inside: avoid` (117 px ≈ 4-line gap at 980 px) and `orphans/widows: 3` (87 px gap at 1366 px, because no legal split existed). Measured: 980 px → both columns end at the same y; tags below.
+2. `.about-aside`: `grid-template-columns: repeat(2, minmax(0,1fr)); grid-template-areas: "exp edu" "exp lang"`. The row tracks size to max(h_exp, h_edu + gap + h_lang); measured at 980 px: 355 vs 184 + 16 + 155 = 355 — no artificial stretch. The `flex-grow` rule and the tablet-only override are removed (now the base rule).
+3. `.about-credentials` keeps the 2-column item grid; its `margin-top` drops to `--space-md` so the card rhythm under the aside is uniform.
+≤ 768 px: `.about-body { column-count: 1 }`, aside and credential lists 1 column (unchanged).
+
+**Content** (user-confirmed dates): Congreso `Jul 2026 – Nov 2026`; URSA Consultores and FincaHouse `2026` (ES/EN `about.exp*_date`). Present-tense role sentences switched to past in `about.p1`, `about.p2`, `proj.congreso.desc` (ES/EN), the Congreso and URSA "Mi Rol" paragraphs in `projects.ts`, the AI terminal `experience` output and `public/llms.txt`. `worksFor` removed from the Person JSON-LD (it asserts current employment); the ld+json block is non-executable → no CSP hash change.
+
+**Verification**: TSX/TS transpile with 0 diagnostics; CSS braces balanced; Vercel preview build is the build check (npm registry unreachable here).

@@ -66,10 +66,12 @@ export function About() {
             <h2 id="about-title" className="section-title">
               <TransBreak text={t('about.title')} />
             </h2>
-            <p className="about-desc">{t('about.p1')}</p>
-            <p className="about-desc">{t('about.p2')}</p>
-            <p className="about-desc">{t('about.p3')}</p>
-            <p className="about-desc">{t('about.p4')}</p>
+            <div className="about-body">
+              <p className="about-desc">{t('about.p1')}</p>
+              <p className="about-desc">{t('about.p2')}</p>
+              <p className="about-desc">{t('about.p3')}</p>
+              <p className="about-desc">{t('about.p4')}</p>
+            </div>
             <div className="about-tags" role="group" aria-label="Etiquetas clave">
               <span className="tag">{t('about.tag1')}</span>
               <span className="tag">{t('about.tag2')}</span>

@@ -9,7 +9,7 @@ const COMMANDS: Record<string, () => string> = {
   bio: () =>
     'Lain Sthid Ramirez Rueda | Aprendiz de Tecnología en Análisis y Desarrollo de Software (SENA), con enfoque en QA y testing de software. Disponible para contrato de aprendizaje desde ya. Frontend con React y TypeScript, IA aplicada con Python y elicitación de requisitos.',
   exp: () =>
-    'Experiencia:\n• Desarrollador Web (Aprendiz) — SENA, Congreso Virtual de Redes de Conocimiento 2026 (jul 2026 – actualidad)\n• Desarrollador de Software — URSA Consultores, app.ursaconsultores.com (actualidad)\n• Colaborador en Desarrollo Web — FincaHouse (actualidad)',
+    'Experiencia:\n• Desarrollador Web (Aprendiz) — SENA, Congreso Virtual de Redes de Conocimiento 2026 (jul 2026 – nov 2026)\n• Desarrollador de Software — URSA Consultores, app.ursaconsultores.com (2026)\n• Colaborador en Desarrollo Web — FincaHouse (2026)',
   awards: () =>
     'Reconocimientos (SENA · Coordinación de Virtualización, 2026):\n• Destacada participación como desarrollador del sitio web oficial del Congreso Virtual de Redes de Conocimiento 2026\n• Destacado desempeño durante el proceso de formación en ADSO',
   stack: () =>
