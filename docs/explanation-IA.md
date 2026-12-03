@@ -820,3 +820,21 @@ In the 2×2 grid layout, having live demo frames only on Card 01 (`congreso`) an
 **SEO**: one `h1`, four `h2`; title/description/OG unchanged. JSON-LD: `Person` gets `@id`, `WebSite.publisher` references it, new `ProfilePage` (`mainEntity` → Person) for the profile-page rich result; profile image dimensions corrected to 800×800. `sitemap.xml` `lastmod` 2026-12-03. `manifest.json`: inaccurate "graduado del SENA" → apprentice wording; theme/background `#050507`; screenshot size corrected to 800×800. `theme-color` metas follow the new backgrounds (`#050507` / `#FFFFFF`).
 
 **Verification**: `astro check` 0 errors; `vitest` 16/16; ESLint 0 errors; Playwright smoke run (pre-hydration click replay on "Descargar CV", terminal `help`, ES/EN toggle, theme toggle, project detail, certificate viewer, skills filter, keyboard skip link) with 0 page/console errors; no horizontal overflow at 1440/820/390 px.
+
+### 7.32. `client:intent` False-Positive Triggers Removed — Lighthouse 100 (Phase 33)
+
+**Problem.** Mobile performance stayed at 97–99 with TBT 100–200 ms. The Lighthouse trace showed a 150–240 ms long task in `client.*.js` at t≈1.2–1.4 s, i.e. the React island was hydrating **without any user input**. Instrumenting `hydrate()` inside a Lighthouse run identified two synthetic triggers caught by the capturing `window` listeners:
+1. `pointermove` with `movementX = movementY = 0` — Chromium dispatches it when layout changes under a stationary/virtual pointer (the fixed navbar painting under (0,0) at load).
+2. `scroll` whose `target` is an inner `DIV` — `scroll` doesn't bubble, but a **capture-phase** `window` listener receives every element's scroll, including the ones fired at load by overflow / `scroll-snap` containers settling (e.g. the skills filter strip).
+
+**Fix** (`src/directives/intent.ts`, start of `hydrate(e)`):
+- `pointermove` with zero movement → ignored.
+- `scroll` with `e.target !== document` → ignored. A real inner-box scroll by a person also emits `touchstart` / `wheel` / `pointer*`, which still hydrate.
+
+Verified: no input → island stays `ssr` (not hydrated); `mouse.wheel` and `window.scrollTo` (document scroll) → hydrated; pre-hydration click replay on "Descargar CV" still works.
+
+**CSP.** `intent.ts` is inlined, so its hash changed: `sha256-AiAJJEOAlYc1bZvBSI9MQnrsCtts7JBomBuF4IkGmYk=` → `sha256-vtej3x1wb9hK7nq8wVRFYJLCiBIbR3q0q7Q5+0Mgcds=` in `index.astro` (meta CSP), `vercel.json` and `_headers`. The other two hashes are unchanged; 3/3 match `dist/index.html`.
+
+**Result** (local `astro preview`, Lighthouse 12, 3 mobile runs): mobile **100 / 100 / 96 / 100** (TBT **0 ms**, LCP 0.8–0.9 s, CLS 0); desktop **100 / 100 / 96 / 100**. Best Practices 96 is solely `errors-in-console` from `cdn.vercel-insights.com` being refused by the sandbox proxy (`net::ERR_TUNNEL_CONNECTION_FAILED`); the same build with that one `<script>` removed scores **100**. In production the host resolves, so the expected score there is 100/100/100/100.
+
+**Verification**: `astro check` 0 errors; `vitest` 16/16; ESLint 0 errors; axe-core AAA 0 violations (dark/light × 1440/390 px); Playwright interaction smoke run with 0 console/page errors.
