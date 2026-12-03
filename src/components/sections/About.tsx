@@ -51,37 +51,35 @@ function CredentialList({ items, className }: { items: Certification[]; classNam
 export function About() {
   const { t } = useLang();
   const { ref: textRef, visible: textVisible } = useReveal<HTMLDivElement>();
+  const { ref: bodyRef, visible: bodyVisible } = useReveal<HTMLDivElement>();
   const { ref: asideRef, visible: asideVisible } = useReveal<HTMLDivElement>();
   const { ref: credRef, visible: credVisible } = useReveal<HTMLDivElement>();
 
   return (
     <section className="about section" id="about" aria-labelledby="about-title">
       <div className="container">
-        <div className="section-label" aria-hidden="true">
-          <span className="label-line" />
-          <span>{t('about.label')}</span>
+        <div className={`section-header reveal${textVisible ? ' visible' : ''}`} ref={textRef}>
+          <p className="section-label">{t('about.label')}</p>
+          <h2 id="about-title" className="section-title">
+            <TransBreak text={t('about.title')} />
+          </h2>
         </div>
+
         <div className="about-grid">
-          <div className={`about-text reveal${textVisible ? ' visible' : ''}`} ref={textRef}>
-            <h2 id="about-title" className="section-title">
-              <TransBreak text={t('about.title')} />
-            </h2>
+          <div className={`about-text reveal${bodyVisible ? ' visible' : ''}`} ref={bodyRef}>
             <div className="about-body">
               <p className="about-desc">{t('about.p1')}</p>
               <p className="about-desc">{t('about.p2')}</p>
               <p className="about-desc">{t('about.p3')}</p>
               <p className="about-desc">{t('about.p4')}</p>
             </div>
-            <div className="about-tags" role="group" aria-label="Etiquetas clave">
-              <span className="tag">{t('about.tag1')}</span>
-              <span className="tag">{t('about.tag2')}</span>
-              <span className="tag" style={{ whiteSpace: 'nowrap' }}>
-                {t('about.tag3')}
-              </span>
-              <span className="tag">{t('about.tag4')}</span>
-              <span className="tag">{t('about.tag5')}</span>
-              <span className="tag">{t('about.tag6')}</span>
-            </div>
+            <ul className="about-tags" aria-label={t('aria.about_tags')}>
+              {(['about.tag1', 'about.tag2', 'about.tag3', 'about.tag4', 'about.tag5', 'about.tag6'] as const).map((key) => (
+                <li className="tag" key={key}>
+                  {t(key)}
+                </li>
+              ))}
+            </ul>
           </div>
 
           <div className={`about-aside reveal reveal-delay${asideVisible ? ' visible' : ''}`} ref={asideRef}>

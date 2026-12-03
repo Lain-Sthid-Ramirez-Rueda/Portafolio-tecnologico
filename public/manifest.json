@@ -1,20 +1,24 @@
 {
   "name": "Lain Sthid Ramirez Rueda — Portfolio",
   "short_name": "LSRR",
-  "description": "Portfolio de Lain Sthid Ramirez Rueda — Analista y Desarrollador de Software graduado del SENA. Especialista en IA, Python y UI/UX.",
+  "description": "Portafolio de Lain Sthid Ramirez Rueda — Aprendiz de Análisis y Desarrollo de Software (SENA) con enfoque en QA y testing, React, TypeScript e IA aplicada con Python.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#0B0D12",
-  "theme_color": "#0B0D12",
+  "background_color": "#050507",
+  "theme_color": "#050507",
   "lang": "es",
   "dir": "ltr",
-  "categories": ["portfolio", "technology", "developer"],
+  "categories": [
+    "portfolio",
+    "technology",
+    "developer"
+  ],
   "screenshots": [
     {
       "src": "assets/img/profile.png",
-      "sizes": "400x400",
+      "sizes": "800x800",
       "type": "image/png",
       "label": "Foto de perfil de Lain Sthid Ramirez Rueda"
     }
@@ -45,14 +49,24 @@
       "short_name": "Proyectos",
       "description": "Ir a la sección de proyectos",
       "url": "/#projects",
-      "icons": [{ "src": "assets/img/favicon-192.png", "sizes": "192x192" }]
+      "icons": [
+        {
+          "src": "assets/img/favicon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     },
     {
       "name": "Contactar",
       "short_name": "Contacto",
       "description": "Ir a la sección de contacto",
       "url": "/#contact",
-      "icons": [{ "src": "assets/img/favicon-192.png", "sizes": "192x192" }]
+      "icons": [
+        {
+          "src": "assets/img/favicon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     }
   ]
 }

@@ -20,3 +20,6 @@ dist/
 portfolio_v8.zip
 portfolio2/
 assets/img/photo_b64.txt
+
+# Local AI-tool workspace links (point to paths on the author's machine)
+.antigravitycli/
