@@ -24,7 +24,16 @@ const intentDirective: ClientDirective = (load, _opts, el) => {
     if (button && el.contains(button)) missedClicks.push(button);
   };
 
-  const hydrate = async () => {
+  const hydrate = async (e?: Event) => {
+    // Chromium dispatches a synthetic pointermove (movementX/Y = 0) whenever layout changes under a
+    // stationary or virtual pointer — e.g. the fixed navbar painting under (0,0) at load. That is
+    // not intent; only real movement counts.
+    if (e instanceof PointerEvent && e.type === 'pointermove' && e.movementX === 0 && e.movementY === 0) return;
+    // `scroll` doesn't bubble, but a capturing window listener still sees every element's scroll —
+    // including ones the browser fires at load (scroll-snap / overflow containers settling). Only
+    // the document scrolling is a sign of intent; a user scrolling an inner box also sends touch,
+    // wheel or pointer events, which are caught above.
+    if (e?.type === 'scroll' && e.target !== document) return;
     if (started) return;
     started = true;
     for (const type of INTENT_EVENTS) window.removeEventListener(type, hydrate, listenerOpts);

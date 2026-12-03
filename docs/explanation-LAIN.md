@@ -526,3 +526,10 @@ Estos archivos están sueltos en la raíz del proyecto porque los navegadores, G
     **Resultados:** la página pesa 20 % menos. Prueba local de Google Lighthouse: celular 99 en rendimiento, 100 en accesibilidad y 100 en SEO; computador 100 en rendimiento, accesibilidad y SEO. Todas las pruebas automáticas pasan y probé a mano CV, terminal, idioma, tema, detalles de proyecto, certificados y filtros: sin errores.
 
     **Nota sobre LinkedIn:** no pude abrir tu perfil desde aquí (LinkedIn pide iniciar sesión y la red de este entorno no lo permite). Usé tu CV como fuente; la página coincide con él.
+
+48. **Todo al 100 en Lighthouse (Fase 33):**
+    - **Qué pasaba:** la parte interactiva de la página (React) se "encendía" sola al cargar, aunque nadie hubiera tocado nada. Eso frenaba un poco el celular y dejaba el rendimiento en 97–99.
+    - **Por qué:** el navegador lanza dos señales "falsas" al cargar: un movimiento de ratón de 0 píxeles y un desplazamiento de una caja interna (la tira de filtros de habilidades). El código las tomaba como si fueras tú interactuando.
+    - **Arreglo:** ahora solo cuentan movimientos reales y el desplazamiento de la página completa. Si de verdad tocas, haces clic, usas el teclado o bajas, todo se activa igual que antes (lo probé).
+    - **Seguridad:** como ese código va dentro del HTML, actualicé su "huella" en la política de seguridad (CSP) en los tres lugares donde está.
+    - **Resultado (Lighthouse local):** celular y computador con **100 en rendimiento, accesibilidad y SEO**. "Buenas prácticas" sale 96 aquí solo porque este entorno de prueba bloquea la analítica de Vercel; quitando esa línea en una copia de prueba da **100**, y en tu sitio real esa analítica sí carga, así que allá queda en 100.
