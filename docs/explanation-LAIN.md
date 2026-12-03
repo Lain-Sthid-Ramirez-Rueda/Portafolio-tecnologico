@@ -499,3 +499,30 @@ Estos archivos están sueltos en la raíz del proyecto porque los navegadores, G
     **Qué pasaba:** los textos de las tarjetas eran muy pequeños; las fechas y etiquetas medían unos 10 px y las de los certificados 9 px.
 
     **Qué hice:** subí toda la escala: el texto principal pasa a 17 px, los títulos de tarjeta a 18 px, los cargos y textos de tarjeta a 16 px, organizaciones y certificados a 15 px, y fechas y etiquetas a 13 px. También di más aire a las tarjetas y agrandé el botón del ojo (más fácil de tocar en celular). Los colores no cambiaron.
+
+47. **Rediseño completo: estilo premium, limpio y simétrico + seguridad y SEO (Fase 32):**
+
+    **Lo que me pediste:** que la página se viera mucho mejor, con un estilo tipo Apple: simétrica, enfocada, profesional y limpia; revisar parte por parte, cerrar cualquier fuga de seguridad y mantener el SEO alto.
+
+    **Qué hice en el diseño:**
+    - **Todo sobre un mismo eje:** cada sección empieza igual, centrada: una palabra corta en color (por ejemplo "Proyectos"), el título grande y, cuando aplica, un párrafo corto. Así toda la página tiene el mismo ritmo.
+    - **Portada (lo primero que se ve):** tu foto arriba, una etiqueta verde "Disponible para contrato de aprendizaje", tu nombre grande, tu rol en una sola línea, tu descripción, dos botones principales ("Ver mis proyectos" y "Conectemos") y debajo accesos rápidos a CV, Terminal IA, GitHub y LinkedIn. Al final, tres números reales: proyectos, reconocimientos SENA y certificaciones (salen de tus datos, no están inventados). Cabe completa en una pantalla de computador.
+    - **Fondo más limpio:** quité las partículas animadas, la cuadrícula en movimiento, las burbujas borrosas, las etiquetas flotantes y el cursor personalizado. Ahora hay un brillo suave detrás de tu nombre y una trama de puntos muy sutil. Se ve más elegante y la página trabaja menos.
+    - **Un solo color de acento** (el turquesa en oscuro, verde petróleo en claro). Las etiquetas de tecnologías ahora son grises neutras para que nada compita con tu contenido.
+    - **Proyectos:** la vista previa arriba, luego número, título, descripción y tecnologías, y los botones siempre alineados abajo en una línea, en todas las tarjetas.
+    - **Contacto:** quité el gráfico de órbita (mostraba AWS y Node.js, que no están en tu CV). Ahora son 4 tarjetas en una cuadrícula 2×2 centrada; toda la tarjeta se puede tocar.
+    - **Menú:** arriba, una barra translúcida con los enlaces exactamente al centro. En tablet y celular, una barra flotante abajo (antes en tablet tapaba el pie de página; ya no).
+    - **Filtro de habilidades:** ahora es un selector tipo píldora; en celular se desliza de lado en vez de amontonarse.
+    - **Modo claro y oscuro** comparten el mismo diseño; todos los textos cumplen el nivel más alto de contraste (AAA), verificado con una herramienta automática: 0 errores.
+    - **Textos en inglés corregidos:** "Subagentes de IA", "Automatización" y otras etiquetas salían en español aunque la página estuviera en inglés.
+
+    **Seguridad:**
+    - Quité del repositorio un archivo que revelaba una ruta de tu computador (con tu usuario), la carpeta de respaldo vieja `backup_promax` (sigue en el historial de Git si algún día la necesitas) y una imagen que no se usaba pero estaba publicada.
+    - Reforcé las cabeceras de seguridad: aislamiento de ventanas, bloqueo de plugins antiguos y una política de permisos más precisa. Además, el micrófono de la demo de ProAssist estaba bloqueado sin querer por la configuración anterior; ahora solo ProAssist puede pedirlo (tu portafolio no).
+    - Revisé tus PDF e imágenes: no tienen cédula ni datos de ubicación ocultos. Las dependencias no tienen vulnerabilidades conocidas.
+
+    **SEO:** se mantienen título, descripción y estructura (un solo título principal y cuatro de sección). Agregué la marca de "página de perfil" que Google usa para perfiles personales, corregí el tamaño de tu foto en los datos para buscadores y actualicé la fecha del mapa del sitio. En la ficha de la app (manifest) decía "graduado del SENA"; lo cambié a aprendiz, que es lo correcto.
+
+    **Resultados:** la página pesa 20 % menos. Prueba local de Google Lighthouse: celular 99 en rendimiento, 100 en accesibilidad y 100 en SEO; computador 100 en rendimiento, accesibilidad y SEO. Todas las pruebas automáticas pasan y probé a mano CV, terminal, idioma, tema, detalles de proyecto, certificados y filtros: sin errores.
+
+    **Nota sobre LinkedIn:** no pude abrir tu perfil desde aquí (LinkedIn pide iniciar sesión y la red de este entorno no lo permite). Usé tu CV como fuente; la página coincide con él.

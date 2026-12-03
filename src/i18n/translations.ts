@@ -6,9 +6,8 @@ export const translations = {
     'nav.contact': 'Contacto',
     'nav.skip': 'Saltar al contenido',
 
-    'hero.available': 'Disponible para colaborar',
+    'hero.available': 'Disponible para contrato de aprendizaje',
     'hero.role': 'Analista y Desarrollador\nde Software',
-    'hero.role_short': 'Analista & Dev',
     'hero.subtitle':
       'Convierto necesidades reales en aplicaciones web claras, fáciles de usar y bien probadas. Desarrollo con React y TypeScript, integro IA con Python, aseguro la calidad con QA y testing, y empiezo cada proyecto entendiendo bien los requisitos.',
     'hero.cta_primary': 'Ver mis proyectos',
@@ -16,7 +15,8 @@ export const translations = {
     'hero.download_cv': 'Descargar CV',
     'hero.open_terminal': 'Terminal IA',
     'hero.stat_projects': 'Proyectos',
-    'hero.stat_ai': 'Powered',
+    'hero.stat_honors': 'Reconocimientos SENA',
+    'hero.stat_certs': 'Certificaciones',
     'hero.scroll': 'scroll',
 
     'aria.lang_toggle': 'Cambiar idioma',
@@ -24,6 +24,10 @@ export const translations = {
     'aria.copy_email': 'Copiar correo electrónico',
     'aria.copy_phone': 'Copiar número de WhatsApp',
     'aria.scroll_to_about': 'Ir a Sobre mí',
+    'aria.hero': 'Presentación',
+    'aria.hero_links': 'Accesos rápidos',
+    'aria.about_tags': 'Áreas clave',
+    'aria.contact_channels': 'Canales de contacto',
 
     'cv.dialog_title': 'Elige el idioma del CV',
     'cv.close_dialog': 'Cerrar modal',
@@ -103,6 +107,12 @@ export const translations = {
     'soft.7': 'Atención al Detalle',
     'soft.8': 'Comunicación Efectiva',
 
+    'skill.subagents': 'Subagentes de IA',
+    'skill.automation': 'Automatización',
+    'skill.data_analysis': 'Análisis de datos',
+    'skill.elicitation': 'Elicitación de Requisitos',
+    'skill.architecture': 'Arquitectura de Sistemas',
+
     'qa.unit': 'Pruebas Unitarias',
     'qa.integration': 'Pruebas de Integración',
     'qa.system': 'Pruebas de Sistema',
@@ -136,7 +146,6 @@ export const translations = {
     'contact.title': 'Transformemos ideas\nen soluciones.',
     'contact.desc':
       'Estoy disponible para contrato de aprendizaje desde ya y busco oportunidades como analista QA / tester, desarrollador frontend o en equipos que construyan productos con IA y automatización. Si tienes un proyecto o una oportunidad, escríbeme.',
-    'contact.cta': 'Contáctame ahora',
     'contact.copied_email': '¡Correo copiado al portapapeles! 📋',
     'contact.copied_phone': '¡WhatsApp copiado al portapapeles! 📋',
 
@@ -180,9 +189,8 @@ export const translations = {
     'nav.contact': 'Contact',
     'nav.skip': 'Skip to main content',
 
-    'hero.available': 'Available to collaborate',
+    'hero.available': 'Available for an apprenticeship contract',
     'hero.role': 'Software Analyst\n& Developer',
-    'hero.role_short': 'Analyst & Dev',
     'hero.subtitle':
       'I turn real needs into clear, easy-to-use, well-tested web applications. I build with React and TypeScript, integrate AI with Python, ensure quality through QA and testing, and start every project by getting the requirements right.',
     'hero.cta_primary': 'View my projects',
@@ -190,7 +198,8 @@ export const translations = {
     'hero.download_cv': 'Download CV',
     'hero.open_terminal': 'AI Terminal',
     'hero.stat_projects': 'Projects',
-    'hero.stat_ai': 'Powered',
+    'hero.stat_honors': 'SENA honors',
+    'hero.stat_certs': 'Certifications',
     'hero.scroll': 'scroll',
 
     'aria.lang_toggle': 'Change language',
@@ -198,6 +207,10 @@ export const translations = {
     'aria.copy_email': 'Copy email address',
     'aria.copy_phone': 'Copy WhatsApp number',
     'aria.scroll_to_about': 'Go to About',
+    'aria.hero': 'Introduction',
+    'aria.hero_links': 'Quick links',
+    'aria.about_tags': 'Key areas',
+    'aria.contact_channels': 'Contact channels',
 
     'cv.dialog_title': 'Choose CV language',
     'cv.close_dialog': 'Close modal',
@@ -277,6 +290,12 @@ export const translations = {
     'soft.7': 'Attention to Detail',
     'soft.8': 'Effective Communication',
 
+    'skill.subagents': 'AI Subagents',
+    'skill.automation': 'Automation',
+    'skill.data_analysis': 'Data Analysis',
+    'skill.elicitation': 'Requirements Elicitation',
+    'skill.architecture': 'Systems Architecture',
+
     'qa.unit': 'Unit Testing',
     'qa.integration': 'Integration Testing',
     'qa.system': 'System Testing',
@@ -310,7 +329,6 @@ export const translations = {
     'contact.title': 'Let us turn ideas\ninto solutions.',
     'contact.desc':
       'I am available for a SENA apprenticeship contract right away and looking for opportunities as a QA analyst / tester, frontend developer, or on teams building AI and automation products. If you have a project or an opportunity, get in touch.',
-    'contact.cta': 'Contact me now',
     'contact.copied_email': 'Email copied to clipboard! 📋',
     'contact.copied_phone': 'WhatsApp copied to clipboard! 📋',
 

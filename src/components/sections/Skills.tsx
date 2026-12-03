@@ -38,20 +38,19 @@ function SkillCategoryCard({ cat, delay, filteredOut }: { cat: SkillCategory; de
 export function Skills() {
   const { t } = useLang();
   const [filter, setFilter] = useState<SkillFilter>('all');
-  const { ref: titleRef, visible: titleVisible } = useReveal<HTMLHeadingElement>();
+  const { ref: titleRef, visible: titleVisible } = useReveal<HTMLDivElement>();
   const { ref: filterWrapRef, visible: filterWrapVisible } = useReveal<HTMLDivElement>();
   const { ref: softWrapRef, visible: softWrapVisible } = useReveal<HTMLDivElement>();
 
   return (
     <section className="skills section" id="skills" aria-labelledby="skills-title">
       <div className="container">
-        <div className="section-label" aria-hidden="true">
-          <span className="label-line" />
-          <span>{t('skills.label')}</span>
+        <div className={`section-header reveal${titleVisible ? ' visible' : ''}`} ref={titleRef}>
+          <p className="section-label">{t('skills.label')}</p>
+          <h2 id="skills-title" className="section-title">
+            {t('skills.title')}
+          </h2>
         </div>
-        <h2 id="skills-title" className={`section-title reveal${titleVisible ? ' visible' : ''}`} ref={titleRef}>
-          {t('skills.title')}
-        </h2>
 
         <div
           className={`skills-filter-wrap reveal${filterWrapVisible ? ' visible' : ''}`}
@@ -87,7 +86,7 @@ export function Skills() {
           data-category="soft"
           ref={softWrapRef}
         >
-          <h3 className="skill-cat-title" style={{ marginBottom: '1.25rem' }}>
+          <h3 className="skill-cat-title">
             {t('skills.soft_title')}
           </h3>
           <div className="soft-grid">

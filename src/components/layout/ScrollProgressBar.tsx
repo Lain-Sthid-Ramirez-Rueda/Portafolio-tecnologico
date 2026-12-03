@@ -7,11 +7,7 @@ export function ScrollProgressBar() {
     <div
       className="scroll-progress"
       id="scroll-progress"
-      role="progressbar"
-      aria-label="Progreso de lectura"
-      aria-valuenow={Math.round(pct)}
-      aria-valuemin={0}
-      aria-valuemax={100}
+      aria-hidden="true"
       style={{ width: `${pct}%` }}
     />
   );

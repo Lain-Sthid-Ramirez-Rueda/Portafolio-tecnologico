@@ -6,7 +6,6 @@ import { ToastProvider } from './contexts/ToastContext';
 import { DialogsProvider, useDialogs, type DialogState } from './contexts/DialogsContext';
 
 import { ScrollProgressBar } from './components/layout/ScrollProgressBar';
-import { CustomCursor } from './components/layout/CustomCursor';
 import { Navbar } from './components/layout/Navbar';
 import { BottomBar } from './components/layout/BottomBar';
 import { Footer } from './components/layout/Footer';
@@ -37,7 +36,6 @@ import { Contact } from './components/sections/Contact';
 import { ToastContainer } from './components/ui/ToastContainer';
 import { PwaUpdater } from './components/PwaUpdater';
 
-import { useCardTilt } from './hooks/useCardTilt';
 import { useSmartPrefetch } from './hooks/useSmartPrefetch';
 
 // Dialogs are code-split: their chunks are only fetched once the visitor actually opens one,
@@ -98,7 +96,6 @@ function SkipLink() {
 }
 
 function PageContent() {
-  useCardTilt();
   useSmartPrefetch();
   useClickjackingGuard();
 
@@ -108,7 +105,6 @@ function PageContent() {
   return (
     <>
       <SkipLink />
-      <CustomCursor />
       <ScrollProgressBar />
       <Navbar />
 
